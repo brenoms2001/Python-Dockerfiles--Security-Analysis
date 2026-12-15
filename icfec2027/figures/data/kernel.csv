@@ -1,0 +1,5 @@
+image,kernel_cves,other_cves
+Slim bullseye,0,66
+Slim bookworm,0,53
+Full bullseye,1287,311
+Full bookworm,737,236

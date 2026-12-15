@@ -1,0 +1,455 @@
+{
+ "kernel_split": {
+  "3.9-bookworm": {
+   "unique": 977,
+   "kernel": 737
+  },
+  "3.9-bullseye": {
+   "unique": 1602,
+   "kernel": 1287
+  },
+  "3.9-slim-bookworm": {
+   "unique": 57,
+   "kernel": 0
+  },
+  "3.9-slim-bullseye": {
+   "unique": 70,
+   "kernel": 0
+  },
+  "3.10-bookworm": {
+   "unique": 976,
+   "kernel": 737
+  },
+  "3.10-bullseye": {
+   "unique": 1601,
+   "kernel": 1287
+  },
+  "3.10-slim-bookworm": {
+   "unique": 56,
+   "kernel": 0
+  },
+  "3.10-slim-bullseye": {
+   "unique": 69,
+   "kernel": 0
+  },
+  "3.11-bookworm": {
+   "unique": 975,
+   "kernel": 737
+  },
+  "3.11-bullseye": {
+   "unique": 1600,
+   "kernel": 1287
+  },
+  "3.11-slim-bookworm": {
+   "unique": 55,
+   "kernel": 0
+  },
+  "3.11-slim-bullseye": {
+   "unique": 68,
+   "kernel": 0
+  },
+  "3.12-bookworm": {
+   "unique": 973,
+   "kernel": 737
+  },
+  "3.12-bullseye": {
+   "unique": 1598,
+   "kernel": 1287
+  },
+  "3.12-slim-bookworm": {
+   "unique": 53,
+   "kernel": 0
+  },
+  "3.12-slim-bullseye": {
+   "unique": 66,
+   "kernel": 0
+  },
+  "3.13-bookworm": {
+   "unique": 973,
+   "kernel": 737
+  },
+  "3.13-bullseye": {
+   "unique": 1598,
+   "kernel": 1287
+  },
+  "3.13-slim-bookworm": {
+   "unique": 49,
+   "kernel": 0
+  },
+  "3.13-slim-bullseye": {
+   "unique": 66,
+   "kernel": 0
+  },
+  "3.14-rc-bookworm": {
+   "unique": 973,
+   "kernel": 737
+  },
+  "3.14-rc-bullseye": {
+   "unique": 1598,
+   "kernel": 1287
+  },
+  "3.14-rc-slim-bookworm": {
+   "unique": 49,
+   "kernel": 0
+  },
+  "3.14-rc-slim-bullseye": {
+   "unique": 66,
+   "kernel": 0
+  }
+ },
+ "status_312": {
+  "3.12-bookworm": {
+   "kernel|fixed": 539,
+   "kernel|no DSA": 15,
+   "kernel|other": 123,
+   "kernel|unimportant": 60,
+   "other|fixed": 44,
+   "other|no DSA": 38,
+   "other|no entry": 16,
+   "other|other": 3,
+   "other|unimportant": 135
+  },
+  "3.12-slim-bookworm": {
+   "other|fixed": 11,
+   "other|no DSA": 7,
+   "other|no entry": 5,
+   "other|unimportant": 30
+  }
+ },
+ "fixed_share_bookworm": {
+  "3.9-bookworm": 0.5997952917093142,
+  "3.9-slim-bookworm": 0.24561403508771928,
+  "3.10-bookworm": 0.5993852459016393,
+  "3.10-slim-bookworm": 0.23214285714285715,
+  "3.11-bookworm": 0.6,
+  "3.11-slim-bookworm": 0.23636363636363636,
+  "3.12-bookworm": 0.5991778006166495,
+  "3.12-slim-bookworm": 0.20754716981132076,
+  "3.13-bookworm": 0.5991778006166495,
+  "3.13-slim-bookworm": 0.20408163265306123,
+  "3.14-rc-bookworm": 0.5991778006166495,
+  "3.14-rc-slim-bookworm": 0.20408163265306123
+ },
+ "source_packages_312": {
+  "3.12-bookworm": {
+   "distinct": 77,
+   "unmapped": 16,
+   "top": [
+    [
+     "linux",
+     742
+    ],
+    [
+     "binutils",
+     25
+    ],
+    [
+     "linux-6.12",
+     16
+    ],
+    [
+     "bluez",
+     16
+    ],
+    [
+     "openjpeg2",
+     16
+    ],
+    [
+     "tiff",
+     10
+    ],
+    [
+     "imagemagick",
+     9
+    ],
+    [
+     "git",
+     9
+    ],
+    [
+     "openssh",
+     8
+    ],
+    [
+     "glibc",
+     8
+    ],
+    [
+     "elfutils",
+     7
+    ],
+    [
+     "gnutls28",
+     5
+    ],
+    [
+     "mariadb",
+     5
+    ],
+    [
+     "libxmltok",
+     5
+    ],
+    [
+     "expat",
+     5
+    ]
+   ]
+  },
+  "3.12-bullseye": {
+   "distinct": 90,
+   "unmapped": 22,
+   "top": [
+    [
+     "linux",
+     1298
+    ],
+    [
+     "binutils",
+     57
+    ],
+    [
+     "openjpeg2",
+     16
+    ],
+    [
+     "bluez",
+     16
+    ],
+    [
+     "linux-6.12",
+     16
+    ],
+    [
+     "tiff",
+     13
+    ],
+    [
+     "curl",
+     12
+    ],
+    [
+     "git",
+     10
+    ],
+    [
+     "openssh",
+     9
+    ],
+    [
+     "imagemagick",
+     9
+    ],
+    [
+     "glibc",
+     9
+    ],
+    [
+     "elfutils",
+     8
+    ],
+    [
+     "xen",
+     6
+    ],
+    [
+     "systemd",
+     6
+    ],
+    [
+     "pcre3",
+     5
+    ]
+   ]
+  },
+  "3.12-slim-bookworm": {
+   "distinct": 30,
+   "unmapped": 5,
+   "top": [
+    [
+     "glibc",
+     8
+    ],
+    [
+     "gnutls28",
+     5
+    ],
+    [
+     "perl",
+     4
+    ],
+    [
+     "krb5",
+     4
+    ],
+    [
+     "systemd",
+     4
+    ],
+    [
+     "coreutils",
+     3
+    ],
+    [
+     "pam",
+     3
+    ],
+    [
+     "sqlite3",
+     2
+    ],
+    [
+     "gnupg2",
+     2
+    ],
+    [
+     "ncurses",
+     2
+    ],
+    [
+     "libgcrypt20",
+     2
+    ],
+    [
+     "shadow",
+     2
+    ],
+    [
+     "tar",
+     1
+    ],
+    [
+     "gcc-12",
+     1
+    ],
+    [
+     "libhttp-tiny-perl",
+     1
+    ]
+   ]
+  },
+  "3.12-slim-bullseye": {
+   "distinct": 37,
+   "unmapped": 5,
+   "top": [
+    [
+     "glibc",
+     9
+    ],
+    [
+     "systemd",
+     6
+    ],
+    [
+     "pcre3",
+     5
+    ],
+    [
+     "gnutls28",
+     5
+    ],
+    [
+     "sqlite3",
+     4
+    ],
+    [
+     "coreutils",
+     3
+    ],
+    [
+     "perl",
+     3
+    ],
+    [
+     "pam",
+     3
+    ],
+    [
+     "libgcrypt20",
+     3
+    ],
+    [
+     "shadow",
+     3
+    ],
+    [
+     "krb5",
+     3
+    ],
+    [
+     "gnupg2",
+     2
+    ],
+    [
+     "ncurses",
+     2
+    ],
+    [
+     "gcc-13",
+     1
+    ],
+    [
+     "gcc-11",
+     1
+    ]
+   ]
+  }
+ },
+ "age_share_312": {
+  "3.12-bookworm": {
+   "<=2015": 3.8,
+   "2016-19": 9.3,
+   "2020-22": 4.0,
+   "2023": 8.1,
+   "2024": 33.2,
+   "2025": 41.6,
+   "median_year": 2024
+  },
+  "3.12-bullseye": {
+   "<=2015": 2.4,
+   "2016-19": 6.2,
+   "2020-22": 22.1,
+   "2023": 9.5,
+   "2024": 36.5,
+   "2025": 23.2,
+   "median_year": 2024.0
+  },
+  "3.12-slim-bookworm": {
+   "<=2015": 14.3,
+   "2016-19": 20.4,
+   "2020-22": 8.2,
+   "2023": 14.3,
+   "2024": 12.2,
+   "2025": 30.6,
+   "median_year": 2023
+  },
+  "3.12-slim-bullseye": {
+   "<=2015": 12.9,
+   "2016-19": 25.8,
+   "2020-22": 14.5,
+   "2023": 14.5,
+   "2024": 9.7,
+   "2025": 22.6,
+   "median_year": 2022.0
+  }
+ },
+ "kernel_signals_312": {
+  "3.12-bookworm": {
+   "cvss_ge7_kernel": 74,
+   "cvss_ge7_all": 132,
+   "epss_ge001_kernel": 15,
+   "epss_ge001_all": 131,
+   "median_epss_kernel": 0.00194,
+   "median_epss_other": 0.009590000000000001
+  },
+  "3.12-bullseye": {
+   "cvss_ge7_kernel": 143,
+   "cvss_ge7_all": 224,
+   "epss_ge001_kernel": 23,
+   "epss_ge001_all": 168,
+   "median_epss_kernel": 0.00214,
+   "median_epss_other": 0.00858
+  }
+ }
+}
