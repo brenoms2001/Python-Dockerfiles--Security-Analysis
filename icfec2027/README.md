@@ -56,5 +56,5 @@ sh icfec2027/run_all.sh          # from the repository root; uses only the snaps
 
 ## Dates
 
-Scan: mid-July 2025 (Trivy v0.64.1). EPSS: 23 Jul to 13 Dec 2026. KEV: catalog 2026.12.11.
+Scan: mid-July 2025, Trivy v0.64.1 on linux/amd64. EPSS: 23 Jul to 13 Dec 2026. KEV: catalog 2026.12.11.
 Debian tracker and Docker Hub: 14 Dec 2026.
