@@ -1,0 +1,7 @@
+# Repository instructions
+
+- Use English for all new or edited source code, comments, docstrings, identifiers, filenames, configuration keys, documentation, tests, metadata fields, and custom log messages. Preserve third-party outputs and schemas verbatim.
+- Treat `downloaded/`, `analyzed/`, and `aggregated_summary/` as historical records. Do not regenerate, overwrite, or remove them. Store new experimental runs outside the repository in uniquely named directories; retain failed attempts and verify checksums before reusing completed artifacts.
+- Keep data collection under `collection/` independent of the legacy analytical scripts and `icfec2027/`. Do not add aggregation or scientific interpretation to the collector. Do not change the article implementation as part of collection work.
+- Record experimental selections, input checksums, source revision and working-tree status, tool versions, platform, effective commands and configuration, image identities and available provenance, database identities and freshness policy, UTC timestamps, exit codes, and validation outcomes. Preserve native reports and document nondeterministic inputs and missing evidence.
+- Obtain explicit authorization before Docker builds, real scans, vulnerability database downloads or refreshes, full collection runs, and similarly expensive or destructive operations. Use dry runs, local artifact inspection, and mocked tests during development. Never prune Docker or delete images automatically.
