@@ -1,0 +1,2570 @@
+{
+ "images": {
+  "3.9-alpine3.21": {
+   "python": "3.9",
+   "variant": "alpine3.21",
+   "family": "Alpine",
+   "findings": 4,
+   "unique": 4,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 1,
+    "HIGH": 3,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {
+    "L": 1,
+    "M": 1,
+    "H": 2
+   },
+   "cvss_ge7": 2,
+   "epss_ge_01": 0,
+   "epss_ge_001": 3,
+   "epss_max": 0.02617,
+   "kev": 0,
+   "size_amd64": 19486261,
+   "size_arm64": 19906606,
+   "size_armv7": 18105492,
+   "hub_last_updated": "2025-11-01T06:09:09.992799Z"
+  },
+  "3.9-alpine3.22": {
+   "python": "3.9",
+   "variant": "alpine3.22",
+   "family": "Alpine",
+   "findings": 4,
+   "unique": 4,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 1,
+    "HIGH": 3,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {
+    "L": 1,
+    "M": 1,
+    "H": 2
+   },
+   "cvss_ge7": 2,
+   "epss_ge_01": 0,
+   "epss_ge_001": 3,
+   "epss_max": 0.02617,
+   "kev": 0,
+   "size_amd64": 19662117,
+   "size_arm64": 20067998,
+   "size_armv7": 18235376,
+   "hub_last_updated": "2025-11-01T06:09:13.358593Z"
+  },
+  "3.9-slim-bookworm": {
+   "python": "3.9",
+   "variant": "slim-bookworm",
+   "family": "Slim",
+   "findings": 110,
+   "unique": 57,
+   "trivy_sev": {
+    "LOW": 74,
+    "MEDIUM": 23,
+    "HIGH": 10,
+    "CRITICAL": 1,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 6,
+    "NA": 12,
+    "M": 26,
+    "H": 11,
+    "C": 2
+   },
+   "cvss_ge7": 13,
+   "epss_ge_01": 1,
+   "epss_ge_001": 23,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 47194571,
+   "size_arm64": 46818100,
+   "size_armv7": 41332731,
+   "hub_last_updated": "2025-11-01T00:11:38.129022Z"
+  },
+  "3.9-slim-bullseye": {
+   "python": "3.9",
+   "variant": "slim-bullseye",
+   "family": "Slim",
+   "findings": 124,
+   "unique": 70,
+   "trivy_sev": {
+    "LOW": 85,
+    "MEDIUM": 25,
+    "HIGH": 10,
+    "CRITICAL": 2,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 6,
+    "H": 19,
+    "NA": 12,
+    "M": 30,
+    "C": 3
+   },
+   "cvss_ge7": 22,
+   "epss_ge_01": 3,
+   "epss_ge_001": 34,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 45468809,
+   "size_arm64": 43957650,
+   "size_armv7": 39920640,
+   "hub_last_updated": "2025-07-23T21:09:07.21587Z"
+  },
+  "3.9-bookworm": {
+   "python": "3.9",
+   "variant": "bookworm",
+   "family": "Full",
+   "findings": 1542,
+   "unique": 977,
+   "trivy_sev": {
+    "LOW": 700,
+    "MEDIUM": 595,
+    "HIGH": 232,
+    "CRITICAL": 9,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 36,
+    "NA": 44,
+    "M": 763,
+    "H": 125,
+    "C": 9
+   },
+   "cvss_ge7": 134,
+   "epss_ge_01": 7,
+   "epss_ge_001": 134,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 374896592,
+   "size_arm64": 365339895,
+   "size_armv7": 325973614,
+   "hub_last_updated": "2025-11-01T00:10:50.182129Z"
+  },
+  "3.9-bullseye": {
+   "python": "3.9",
+   "variant": "bullseye",
+   "family": "Full",
+   "findings": 2350,
+   "unique": 1602,
+   "trivy_sev": {
+    "LOW": 957,
+    "MEDIUM": 1057,
+    "HIGH": 317,
+    "CRITICAL": 13,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 56,
+    "H": 215,
+    "NA": 48,
+    "M": 1272,
+    "C": 11
+   },
+   "cvss_ge7": 226,
+   "epss_ge_01": 11,
+   "epss_ge_001": 171,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 347689035,
+   "size_arm64": 338946734,
+   "size_armv7": 306839322,
+   "hub_last_updated": "2025-07-24T09:09:10.319695Z"
+  },
+  "3.10-alpine3.21": {
+   "python": "3.10",
+   "variant": "alpine3.21",
+   "family": "Alpine",
+   "findings": 3,
+   "unique": 3,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 1,
+    "HIGH": 2,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {
+    "L": 1,
+    "H": 2
+   },
+   "cvss_ge7": 2,
+   "epss_ge_01": 0,
+   "epss_ge_001": 2,
+   "epss_max": 0.01939,
+   "kev": 0,
+   "size_amd64": 19471218,
+   "size_arm64": 19884379,
+   "size_armv7": 18101670,
+   "hub_last_updated": "2025-10-14T12:06:32.764268Z"
+  },
+  "3.10-alpine3.22": {
+   "python": "3.10",
+   "variant": "alpine3.22",
+   "family": "Alpine",
+   "findings": 3,
+   "unique": 3,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 1,
+    "HIGH": 2,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {
+    "L": 1,
+    "H": 2
+   },
+   "cvss_ge7": 2,
+   "epss_ge_01": 0,
+   "epss_ge_001": 2,
+   "epss_max": 0.01939,
+   "kev": 0,
+   "size_amd64": 19654492,
+   "size_arm64": 20045270,
+   "size_armv7": 18250622,
+   "hub_last_updated": "2026-04-19T14:06:29.253836Z"
+  },
+  "3.10-slim-bookworm": {
+   "python": "3.10",
+   "variant": "slim-bookworm",
+   "family": "Slim",
+   "findings": 109,
+   "unique": 56,
+   "trivy_sev": {
+    "LOW": 74,
+    "MEDIUM": 23,
+    "HIGH": 9,
+    "CRITICAL": 1,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 6,
+    "NA": 12,
+    "M": 25,
+    "H": 11,
+    "C": 2
+   },
+   "cvss_ge7": 13,
+   "epss_ge_01": 1,
+   "epss_ge_001": 22,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 49350597,
+   "size_arm64": 48963674,
+   "size_armv7": 43302042,
+   "hub_last_updated": "2026-10-06T11:06:37.764681Z"
+  },
+  "3.10-slim-bullseye": {
+   "python": "3.10",
+   "variant": "slim-bullseye",
+   "family": "Slim",
+   "findings": 123,
+   "unique": 69,
+   "trivy_sev": {
+    "LOW": 85,
+    "MEDIUM": 25,
+    "HIGH": 9,
+    "CRITICAL": 2,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 6,
+    "H": 19,
+    "NA": 12,
+    "M": 29,
+    "C": 3
+   },
+   "cvss_ge7": 22,
+   "epss_ge_01": 3,
+   "epss_ge_001": 33,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 46181635,
+   "size_arm64": 44693666,
+   "size_armv7": 40650619,
+   "hub_last_updated": "2025-07-23T21:06:43.313496Z"
+  },
+  "3.10-bookworm": {
+   "python": "3.10",
+   "variant": "bookworm",
+   "family": "Full",
+   "findings": 1541,
+   "unique": 976,
+   "trivy_sev": {
+    "LOW": 700,
+    "MEDIUM": 595,
+    "HIGH": 231,
+    "CRITICAL": 9,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 36,
+    "NA": 44,
+    "M": 762,
+    "H": 125,
+    "C": 9
+   },
+   "cvss_ge7": 134,
+   "epss_ge_01": 7,
+   "epss_ge_001": 133,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 378222987,
+   "size_arm64": 368781318,
+   "size_armv7": 329093990,
+   "hub_last_updated": "2026-10-06T08:07:29.756387Z"
+  },
+  "3.10-bullseye": {
+   "python": "3.10",
+   "variant": "bullseye",
+   "family": "Full",
+   "findings": 2349,
+   "unique": 1601,
+   "trivy_sev": {
+    "LOW": 957,
+    "MEDIUM": 1057,
+    "HIGH": 316,
+    "CRITICAL": 13,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 56,
+    "H": 215,
+    "NA": 48,
+    "M": 1271,
+    "C": 11
+   },
+   "cvss_ge7": 226,
+   "epss_ge_01": 11,
+   "epss_ge_001": 170,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 349124869,
+   "size_arm64": 340385601,
+   "size_armv7": 308318158,
+   "hub_last_updated": "2025-07-24T09:06:43.405143Z"
+  },
+  "3.11-alpine3.21": {
+   "python": "3.11",
+   "variant": "alpine3.21",
+   "family": "Alpine",
+   "findings": 2,
+   "unique": 2,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 2,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {
+    "H": 2
+   },
+   "cvss_ge7": 2,
+   "epss_ge_01": 0,
+   "epss_ge_001": 2,
+   "epss_max": 0.01939,
+   "kev": 0,
+   "size_amd64": 20039301,
+   "size_arm64": 20468609,
+   "size_armv7": 18635368,
+   "hub_last_updated": "2025-10-14T09:07:02.195092Z"
+  },
+  "3.11-alpine3.22": {
+   "python": "3.11",
+   "variant": "alpine3.22",
+   "family": "Alpine",
+   "findings": 2,
+   "unique": 2,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 2,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {
+    "H": 2
+   },
+   "cvss_ge7": 2,
+   "epss_ge_01": 0,
+   "epss_ge_001": 2,
+   "epss_max": 0.01939,
+   "kev": 0,
+   "size_amd64": 20216671,
+   "size_arm64": 20629739,
+   "size_armv7": 18772460,
+   "hub_last_updated": "2026-04-19T14:06:59.289249Z"
+  },
+  "3.11-slim-bookworm": {
+   "python": "3.11",
+   "variant": "slim-bookworm",
+   "family": "Slim",
+   "findings": 108,
+   "unique": 55,
+   "trivy_sev": {
+    "LOW": 74,
+    "MEDIUM": 22,
+    "HIGH": 9,
+    "CRITICAL": 1,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 5,
+    "NA": 12,
+    "M": 25,
+    "H": 11,
+    "C": 2
+   },
+   "cvss_ge7": 13,
+   "epss_ge_01": 1,
+   "epss_ge_001": 22,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 47633603,
+   "size_arm64": 47295115,
+   "size_armv7": 41738128,
+   "hub_last_updated": "2026-11-24T14:07:09.197022Z"
+  },
+  "3.11-slim-bullseye": {
+   "python": "3.11",
+   "variant": "slim-bullseye",
+   "family": "Slim",
+   "findings": 122,
+   "unique": 68,
+   "trivy_sev": {
+    "LOW": 85,
+    "MEDIUM": 24,
+    "HIGH": 9,
+    "CRITICAL": 2,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 5,
+    "H": 19,
+    "NA": 12,
+    "M": 29,
+    "C": 3
+   },
+   "cvss_ge7": 22,
+   "epss_ge_01": 3,
+   "epss_ge_001": 33,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 46746676,
+   "size_arm64": 45263357,
+   "size_armv7": 41174411,
+   "hub_last_updated": "2025-07-23T21:07:19.295718Z"
+  },
+  "3.11-bookworm": {
+   "python": "3.11",
+   "variant": "bookworm",
+   "family": "Full",
+   "findings": 1540,
+   "unique": 975,
+   "trivy_sev": {
+    "LOW": 700,
+    "MEDIUM": 594,
+    "HIGH": 231,
+    "CRITICAL": 9,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 35,
+    "NA": 44,
+    "M": 762,
+    "H": 125,
+    "C": 9
+   },
+   "cvss_ge7": 134,
+   "epss_ge_01": 7,
+   "epss_ge_001": 133,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 379516511,
+   "size_arm64": 370037375,
+   "size_armv7": 330563646,
+   "hub_last_updated": "2026-12-05T05:06:39.561078Z"
+  },
+  "3.11-bullseye": {
+   "python": "3.11",
+   "variant": "bullseye",
+   "family": "Full",
+   "findings": 2348,
+   "unique": 1600,
+   "trivy_sev": {
+    "LOW": 957,
+    "MEDIUM": 1056,
+    "HIGH": 316,
+    "CRITICAL": 13,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 55,
+    "H": 215,
+    "NA": 48,
+    "M": 1271,
+    "C": 11
+   },
+   "cvss_ge7": 226,
+   "epss_ge_01": 11,
+   "epss_ge_001": 170,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 352156268,
+   "size_arm64": 343427561,
+   "size_armv7": 311358900,
+   "hub_last_updated": "2025-07-24T09:07:16.445897Z"
+  },
+  "3.12-alpine3.21": {
+   "python": "3.12",
+   "variant": "alpine3.21",
+   "family": "Alpine",
+   "findings": 0,
+   "unique": 0,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {},
+   "cvss_ge7": 0,
+   "epss_ge_01": 0,
+   "epss_ge_001": 0,
+   "epss_max": 0,
+   "kev": 0,
+   "size_amd64": 17773342,
+   "size_arm64": 18169473,
+   "size_armv7": 16374561,
+   "hub_last_updated": "2025-10-13T21:07:25.073005Z"
+  },
+  "3.12-alpine3.22": {
+   "python": "3.12",
+   "variant": "alpine3.22",
+   "family": "Alpine",
+   "findings": 0,
+   "unique": 0,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {},
+   "cvss_ge7": 0,
+   "epss_ge_01": 0,
+   "epss_ge_001": 0,
+   "epss_max": 0,
+   "kev": 0,
+   "size_amd64": 17948952,
+   "size_arm64": 18331139,
+   "size_armv7": 16516362,
+   "hub_last_updated": "2026-04-19T11:07:20.90466Z"
+  },
+  "3.12-slim-bookworm": {
+   "python": "3.12",
+   "variant": "slim-bookworm",
+   "family": "Slim",
+   "findings": 106,
+   "unique": 53,
+   "trivy_sev": {
+    "LOW": 74,
+    "MEDIUM": 22,
+    "HIGH": 7,
+    "CRITICAL": 1,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 5,
+    "NA": 12,
+    "M": 25,
+    "H": 9,
+    "C": 2
+   },
+   "cvss_ge7": 11,
+   "epss_ge_01": 1,
+   "epss_ge_001": 20,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 45269859,
+   "size_arm64": 44929169,
+   "size_armv7": 39394010,
+   "hub_last_updated": "2026-11-24T14:07:56.807446Z"
+  },
+  "3.12-slim-bullseye": {
+   "python": "3.12",
+   "variant": "slim-bullseye",
+   "family": "Slim",
+   "findings": 120,
+   "unique": 66,
+   "trivy_sev": {
+    "LOW": 85,
+    "MEDIUM": 24,
+    "HIGH": 7,
+    "CRITICAL": 2,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 5,
+    "H": 17,
+    "NA": 12,
+    "M": 29,
+    "C": 3
+   },
+   "cvss_ge7": 20,
+   "epss_ge_01": 3,
+   "epss_ge_001": 31,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 44278127,
+   "size_arm64": 42765193,
+   "size_armv7": 38693375,
+   "hub_last_updated": "2025-07-23T21:07:46.567255Z"
+  },
+  "3.12-bookworm": {
+   "python": "3.12",
+   "variant": "bookworm",
+   "family": "Full",
+   "findings": 1538,
+   "unique": 973,
+   "trivy_sev": {
+    "LOW": 700,
+    "MEDIUM": 594,
+    "HIGH": 229,
+    "CRITICAL": 9,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 35,
+    "NA": 44,
+    "M": 762,
+    "H": 123,
+    "C": 9
+   },
+   "cvss_ge7": 132,
+   "epss_ge_01": 7,
+   "epss_ge_001": 131,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 381053907,
+   "size_arm64": 371461707,
+   "size_armv7": 331896606,
+   "hub_last_updated": "2026-12-05T05:07:18.250094Z"
+  },
+  "3.12-bullseye": {
+   "python": "3.12",
+   "variant": "bullseye",
+   "family": "Full",
+   "findings": 2346,
+   "unique": 1598,
+   "trivy_sev": {
+    "LOW": 957,
+    "MEDIUM": 1056,
+    "HIGH": 314,
+    "CRITICAL": 13,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 55,
+    "H": 213,
+    "NA": 48,
+    "M": 1271,
+    "C": 11
+   },
+   "cvss_ge7": 224,
+   "epss_ge_01": 11,
+   "epss_ge_001": 168,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 353631503,
+   "size_arm64": 344703111,
+   "size_armv7": 312638687,
+   "hub_last_updated": "2025-07-24T09:07:49.43839Z"
+  },
+  "3.13-alpine3.21": {
+   "python": "3.13",
+   "variant": "alpine3.21",
+   "family": "Alpine",
+   "findings": 0,
+   "unique": 0,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {},
+   "cvss_ge7": 0,
+   "epss_ge_01": 0,
+   "epss_ge_001": 0,
+   "epss_max": 0,
+   "kev": 0,
+   "size_amd64": 16532284,
+   "size_arm64": 16902675,
+   "size_armv7": 15279739,
+   "hub_last_updated": "2025-12-03T16:07:38.533458Z"
+  },
+  "3.13-alpine3.22": {
+   "python": "3.13",
+   "variant": "alpine3.22",
+   "family": "Alpine",
+   "findings": 0,
+   "unique": 0,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {},
+   "cvss_ge7": 0,
+   "epss_ge_01": 0,
+   "epss_ge_001": 0,
+   "epss_max": 0,
+   "kev": 0,
+   "size_amd64": 16735644,
+   "size_arm64": 17085981,
+   "size_armv7": 15444644,
+   "hub_last_updated": "2026-04-19T11:07:50.442983Z"
+  },
+  "3.13-slim-bookworm": {
+   "python": "3.13",
+   "variant": "slim-bookworm",
+   "family": "Slim",
+   "findings": 90,
+   "unique": 49,
+   "trivy_sev": {
+    "LOW": 62,
+    "MEDIUM": 18,
+    "HIGH": 7,
+    "CRITICAL": 1,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 5,
+    "NA": 12,
+    "M": 22,
+    "H": 8,
+    "C": 2
+   },
+   "cvss_ge7": 10,
+   "epss_ge_01": 1,
+   "epss_ge_001": 18,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 44198863,
+   "size_arm64": 43830921,
+   "size_armv7": 38482103,
+   "hub_last_updated": "2026-11-24T14:08:44.574648Z"
+  },
+  "3.13-slim-bullseye": {
+   "python": "3.13",
+   "variant": "slim-bullseye",
+   "family": "Slim",
+   "findings": 120,
+   "unique": 66,
+   "trivy_sev": {
+    "LOW": 85,
+    "MEDIUM": 24,
+    "HIGH": 7,
+    "CRITICAL": 2,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 5,
+    "H": 17,
+    "NA": 12,
+    "M": 29,
+    "C": 3
+   },
+   "cvss_ge7": 20,
+   "epss_ge_01": 3,
+   "epss_ge_001": 31,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 43959183,
+   "size_arm64": 42462642,
+   "size_armv7": 38397771,
+   "hub_last_updated": "2025-08-07T21:08:46.424304Z"
+  },
+  "3.13-bookworm": {
+   "python": "3.13",
+   "variant": "bookworm",
+   "family": "Full",
+   "findings": 1538,
+   "unique": 973,
+   "trivy_sev": {
+    "LOW": 700,
+    "MEDIUM": 594,
+    "HIGH": 229,
+    "CRITICAL": 9,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 35,
+    "NA": 44,
+    "M": 762,
+    "H": 123,
+    "C": 9
+   },
+   "cvss_ge7": 132,
+   "epss_ge_01": 7,
+   "epss_ge_001": 131,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 383168356,
+   "size_arm64": 373446093,
+   "size_armv7": 333949504,
+   "hub_last_updated": "2026-12-05T05:07:50.87735Z"
+  },
+  "3.13-bullseye": {
+   "python": "3.13",
+   "variant": "bullseye",
+   "family": "Full",
+   "findings": 2346,
+   "unique": 1598,
+   "trivy_sev": {
+    "LOW": 957,
+    "MEDIUM": 1056,
+    "HIGH": 314,
+    "CRITICAL": 13,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 55,
+    "H": 213,
+    "NA": 48,
+    "M": 1271,
+    "C": 11
+   },
+   "cvss_ge7": 224,
+   "epss_ge_01": 11,
+   "epss_ge_001": 168,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 355458942,
+   "size_arm64": 346544230,
+   "size_armv7": 314399387,
+   "hub_last_updated": "2025-08-07T21:08:40.198492Z"
+  },
+  "3.14-rc-alpine3.21": {
+   "python": "3.14-rc",
+   "variant": "alpine3.21",
+   "family": "Alpine",
+   "findings": 0,
+   "unique": 0,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {},
+   "cvss_ge7": 0,
+   "epss_ge_01": 0,
+   "epss_ge_001": 0,
+   "epss_max": 0,
+   "kev": 0,
+   "size_amd64": 16897770,
+   "size_arm64": 17242306,
+   "size_armv7": 15616618,
+   "hub_last_updated": "2025-09-19T03:08:00.969048Z"
+  },
+  "3.14-rc-alpine3.22": {
+   "python": "3.14-rc",
+   "variant": "alpine3.22",
+   "family": "Alpine",
+   "findings": 0,
+   "unique": 0,
+   "trivy_sev": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "UNKNOWN": 0
+   },
+   "cvss_sev": {},
+   "cvss_ge7": 0,
+   "epss_ge_01": 0,
+   "epss_ge_001": 0,
+   "epss_max": 0,
+   "kev": 0,
+   "size_amd64": 19660198,
+   "size_arm64": 20280313,
+   "size_armv7": 17814229,
+   "hub_last_updated": "2025-09-19T03:08:03.979446Z"
+  },
+  "3.14-rc-slim-bookworm": {
+   "python": "3.14-rc",
+   "variant": "slim-bookworm",
+   "family": "Slim",
+   "findings": 90,
+   "unique": 49,
+   "trivy_sev": {
+    "LOW": 62,
+    "MEDIUM": 18,
+    "HIGH": 7,
+    "CRITICAL": 1,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 5,
+    "NA": 12,
+    "M": 22,
+    "H": 8,
+    "C": 2
+   },
+   "cvss_ge7": 10,
+   "epss_ge_01": 1,
+   "epss_ge_001": 18,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 44567148,
+   "size_arm64": 44171788,
+   "size_armv7": 38826965,
+   "hub_last_updated": "2025-10-01T21:12:45.976238Z"
+  },
+  "3.14-rc-slim-bullseye": {
+   "python": "3.14-rc",
+   "variant": "slim-bullseye",
+   "family": "Slim",
+   "findings": 120,
+   "unique": 66,
+   "trivy_sev": {
+    "LOW": 85,
+    "MEDIUM": 24,
+    "HIGH": 7,
+    "CRITICAL": 2,
+    "UNKNOWN": 2
+   },
+   "cvss_sev": {
+    "L": 5,
+    "H": 17,
+    "NA": 12,
+    "M": 29,
+    "C": 3
+   },
+   "cvss_ge7": 20,
+   "epss_ge_01": 3,
+   "epss_ge_001": 31,
+   "epss_max": 0.73327,
+   "kev": 0,
+   "size_amd64": 44571651,
+   "size_arm64": 43086613,
+   "size_armv7": 38972835,
+   "hub_last_updated": "2025-07-24T06:08:36.211379Z"
+  },
+  "3.14-rc-bookworm": {
+   "python": "3.14-rc",
+   "variant": "bookworm",
+   "family": "Full",
+   "findings": 1538,
+   "unique": 973,
+   "trivy_sev": {
+    "LOW": 700,
+    "MEDIUM": 594,
+    "HIGH": 229,
+    "CRITICAL": 9,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 35,
+    "NA": 44,
+    "M": 762,
+    "H": 123,
+    "C": 9
+   },
+   "cvss_ge7": 132,
+   "epss_ge_01": 7,
+   "epss_ge_001": 131,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 383897072,
+   "size_arm64": 373931945,
+   "size_armv7": 334564476,
+   "hub_last_updated": "2025-10-01T21:12:26.573921Z"
+  },
+  "3.14-rc-bullseye": {
+   "python": "3.14-rc",
+   "variant": "bullseye",
+   "family": "Full",
+   "findings": 2346,
+   "unique": 1598,
+   "trivy_sev": {
+    "LOW": 957,
+    "MEDIUM": 1056,
+    "HIGH": 314,
+    "CRITICAL": 13,
+    "UNKNOWN": 6
+   },
+   "cvss_sev": {
+    "L": 55,
+    "H": 213,
+    "NA": 48,
+    "M": 1271,
+    "C": 11
+   },
+   "cvss_ge7": 224,
+   "epss_ge_01": 11,
+   "epss_ge_001": 168,
+   "epss_max": 0.80286,
+   "kev": 1,
+   "size_amd64": 357810367,
+   "size_arm64": 348647532,
+   "size_armv7": 316483368,
+   "hub_last_updated": "2025-07-24T06:08:24.798617Z"
+  }
+ },
+ "n_unique_all": 1802,
+ "n_unscored_all": 49,
+ "anova_unique": {
+  "ss_py": 120.55555555555381,
+  "ss_var": 13815222.222222224,
+  "ss_res": 17.777777774259448,
+  "ss_tot": 13815360.555555554,
+  "eta2_py": 8.726196835092729e-06,
+  "eta2_var": 0.9999899869907286,
+  "eta2_res": 1.286812436256721e-06,
+  "F_py": 33.90625000670976,
+  "p_py": 2.3067767360923723e-10,
+  "F_var": 3885531.2507689707,
+  "p_var": 8.966554790366598e-73,
+  "df": [
+   5,
+   5,
+   25
+  ]
+ },
+ "anova_log_unique": {
+  "ss_py": 0.4109002265932337,
+  "ss_var": 47.28470719344952,
+  "ss_res": 0.697137723346394,
+  "ss_tot": 48.39274514338915,
+  "eta2_py": 0.00849094684287333,
+  "eta2_var": 0.977103221843347,
+  "eta2_res": 0.014405831313779661,
+  "F_py": 2.9470520159261664,
+  "p_py": 0.03167993882566854,
+  "F_var": 339.1346186695644,
+  "p_var": 4.0071515684808953e-22,
+  "df": [
+   5,
+   5,
+   25
+  ]
+ },
+ "anova_cvss_ge7": {
+  "ss_py": 40.222222222222356,
+  "ss_var": 259171.55555555553,
+  "ss_res": 1.1111111111240461,
+  "ss_tot": 259212.88888888888,
+  "eta2_py": 0.00015517061051490975,
+  "eta2_var": 0.9998405429085316,
+  "eta2_res": 4.286480953500433e-06,
+  "F_py": 180.9999999978935,
+  "p_py": 8.618512641773984e-19,
+  "F_var": 1166271.9999864227,
+  "p_var": 3.060127157392911e-66,
+  "df": [
+   5,
+   5,
+   25
+  ]
+ },
+ "jaccard_within_variant_min": {
+  "alpine3.21": 0.0,
+  "alpine3.22": 0.0,
+  "slim-bookworm": 0.8596491228070176,
+  "slim-bullseye": 0.9428571428571428,
+  "bookworm": 0.9959058341862845,
+  "bullseye": 0.9975031210986267
+ },
+ "variant_union": {
+  "alpine3.21": 4,
+  "alpine3.22": 4,
+  "slim-bookworm": 57,
+  "slim-bullseye": 70,
+  "bookworm": 977,
+  "bullseye": 1602
+ },
+ "variant_core": {
+  "alpine3.21": 0,
+  "alpine3.22": 0,
+  "slim-bookworm": 49,
+  "slim-bullseye": 66,
+  "bookworm": 973,
+  "bullseye": 1598
+ },
+ "slim_in_full": {
+  "bookworm": 1.0,
+  "bullseye": 1.0
+ },
+ "bookworm_bullseye_jaccard": 0.43118756936736957,
+ "alpine_debian_shared": [
+  "CVE-2022-40897",
+  "CVE-2023-5752",
+  "CVE-2024-6345",
+  "CVE-2025-47273"
+ ],
+ "alpine_cves": {
+  "CVE-2022-40897": {
+   "cvss": 5.8,
+   "epss": 0.02617,
+   "imgs": [
+    "3.9-alpine3.21",
+    "3.9-alpine3.22"
+   ]
+  },
+  "CVE-2023-5752": {
+   "cvss": 3.2,
+   "epss": 0.00476,
+   "imgs": [
+    "3.9-alpine3.21",
+    "3.9-alpine3.22",
+    "3.10-alpine3.21",
+    "3.10-alpine3.22"
+   ]
+  },
+  "CVE-2024-6345": {
+   "cvss": 8.7,
+   "epss": 0.01939,
+   "imgs": [
+    "3.9-alpine3.21",
+    "3.9-alpine3.22",
+    "3.10-alpine3.21",
+    "3.10-alpine3.22",
+    "3.11-alpine3.21",
+    "3.11-alpine3.22"
+   ]
+  },
+  "CVE-2025-47273": {
+   "cvss": 8.7,
+   "epss": 0.01454,
+   "imgs": [
+    "3.9-alpine3.21",
+    "3.9-alpine3.22",
+    "3.10-alpine3.21",
+    "3.10-alpine3.22",
+    "3.11-alpine3.21",
+    "3.11-alpine3.22"
+   ]
+  }
+ },
+ "py_delta": {
+  "alpine3.21:3.9->3.10": {
+   "removed": [
+    "CVE-2022-40897"
+   ],
+   "added": []
+  },
+  "alpine3.21:3.10->3.11": {
+   "removed": [
+    "CVE-2023-5752"
+   ],
+   "added": []
+  },
+  "alpine3.21:3.11->3.12": {
+   "removed": [
+    "CVE-2024-6345",
+    "CVE-2025-47273"
+   ],
+   "added": []
+  },
+  "alpine3.21:3.12->3.13": {
+   "removed": [],
+   "added": []
+  },
+  "alpine3.21:3.13->3.14-rc": {
+   "removed": [],
+   "added": []
+  },
+  "alpine3.22:3.9->3.10": {
+   "removed": [
+    "CVE-2022-40897"
+   ],
+   "added": []
+  },
+  "alpine3.22:3.10->3.11": {
+   "removed": [
+    "CVE-2023-5752"
+   ],
+   "added": []
+  },
+  "alpine3.22:3.11->3.12": {
+   "removed": [
+    "CVE-2024-6345",
+    "CVE-2025-47273"
+   ],
+   "added": []
+  },
+  "alpine3.22:3.12->3.13": {
+   "removed": [],
+   "added": []
+  },
+  "alpine3.22:3.13->3.14-rc": {
+   "removed": [],
+   "added": []
+  },
+  "slim-bookworm:3.9->3.10": {
+   "removed": [
+    "CVE-2022-40897"
+   ],
+   "added": []
+  },
+  "slim-bookworm:3.10->3.11": {
+   "removed": [
+    "CVE-2023-5752"
+   ],
+   "added": []
+  },
+  "slim-bookworm:3.11->3.12": {
+   "removed": [
+    "CVE-2024-6345",
+    "CVE-2025-47273"
+   ],
+   "added": []
+  },
+  "slim-bookworm:3.12->3.13": {
+   "removed": [
+    "CVE-2018-5709",
+    "CVE-2024-26458",
+    "CVE-2024-26461",
+    "CVE-2025-3576"
+   ],
+   "added": []
+  },
+  "slim-bookworm:3.13->3.14-rc": {
+   "removed": [],
+   "added": []
+  },
+  "slim-bullseye:3.9->3.10": {
+   "removed": [
+    "CVE-2022-40897"
+   ],
+   "added": []
+  },
+  "slim-bullseye:3.10->3.11": {
+   "removed": [
+    "CVE-2023-5752"
+   ],
+   "added": []
+  },
+  "slim-bullseye:3.11->3.12": {
+   "removed": [
+    "CVE-2024-6345",
+    "CVE-2025-47273"
+   ],
+   "added": []
+  },
+  "slim-bullseye:3.12->3.13": {
+   "removed": [],
+   "added": []
+  },
+  "slim-bullseye:3.13->3.14-rc": {
+   "removed": [],
+   "added": []
+  },
+  "bookworm:3.9->3.10": {
+   "removed": [
+    "CVE-2022-40897"
+   ],
+   "added": []
+  },
+  "bookworm:3.10->3.11": {
+   "removed": [
+    "CVE-2023-5752"
+   ],
+   "added": []
+  },
+  "bookworm:3.11->3.12": {
+   "removed": [
+    "CVE-2024-6345",
+    "CVE-2025-47273"
+   ],
+   "added": []
+  },
+  "bookworm:3.12->3.13": {
+   "removed": [],
+   "added": []
+  },
+  "bookworm:3.13->3.14-rc": {
+   "removed": [],
+   "added": []
+  },
+  "bullseye:3.9->3.10": {
+   "removed": [
+    "CVE-2022-40897"
+   ],
+   "added": []
+  },
+  "bullseye:3.10->3.11": {
+   "removed": [
+    "CVE-2023-5752"
+   ],
+   "added": []
+  },
+  "bullseye:3.11->3.12": {
+   "removed": [
+    "CVE-2024-6345",
+    "CVE-2025-47273"
+   ],
+   "added": []
+  },
+  "bullseye:3.12->3.13": {
+   "removed": [],
+   "added": []
+  },
+  "bullseye:3.13->3.14-rc": {
+   "removed": [],
+   "added": []
+  }
+ },
+ "epss_missing_t0": 18,
+ "epss_snapshot_match": [
+  1784,
+  1784
+ ],
+ "epss_global": {
+  "median_t0": 0.00222,
+  "median_t1": 0.00246,
+  "ge01_t0": 12,
+  "ge01_t1": 12,
+  "ge01_anytime": 12,
+  "ge001_t0": 177,
+  "ge001_t1": 182,
+  "up10x": 0,
+  "rose": 1390,
+  "fell": 133,
+  "spearman_t0_t1": 0.7982384812147062
+ },
+ "newly_elevated": [],
+ "dropped_below": [],
+ "top_epss_t1": [
+  [
+   "CVE-2004-0230",
+   0.80286,
+   0.8042,
+   5.0,
+   12
+  ],
+  [
+   "CVE-2025-22037",
+   0.37115,
+   0.69628,
+   5.4,
+   6
+  ],
+  [
+   "CVE-2011-3389",
+   0.73327,
+   0.45666,
+   5.0,
+   24
+  ],
+  [
+   "CVE-2019-8457",
+   0.45426,
+   0.37072,
+   9.8,
+   12
+  ],
+  [
+   "CVE-2008-4609",
+   0.32123,
+   0.32353,
+   5.0,
+   12
+  ],
+  [
+   "CVE-2019-6110",
+   0.20906,
+   0.22108,
+   6.8,
+   12
+  ],
+  [
+   "CVE-2025-21758",
+   0.12727,
+   0.1915,
+   5.4,
+   6
+  ],
+  [
+   "CVE-2022-43551",
+   0.1654,
+   0.14935,
+   7.5,
+   6
+  ],
+  [
+   "CVE-2022-35737",
+   0.17981,
+   0.14156,
+   7.5,
+   12
+  ],
+  [
+   "CVE-2020-15778",
+   0.12996,
+   0.12466,
+   7.7,
+   12
+  ],
+  [
+   "CVE-2013-0340",
+   0.20093,
+   0.10934,
+   5.0,
+   6
+  ],
+  [
+   "CVE-2009-3546",
+   0.1021,
+   0.10247,
+   5.0,
+   12
+  ]
+ ],
+ "series_ge01": {
+  "3.9-alpine3.21": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.9-alpine3.22": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.9-slim-bookworm": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "3.9-slim-bullseye": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "3.9-bookworm": [
+   7,
+   6,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   6,
+   7,
+   7,
+   7
+  ],
+  "3.9-bullseye": [
+   11,
+   10,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   9,
+   11,
+   11,
+   11
+  ],
+  "3.10-alpine3.21": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.10-alpine3.22": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.10-slim-bookworm": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "3.10-slim-bullseye": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "3.10-bookworm": [
+   7,
+   6,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   6,
+   7,
+   7,
+   7
+  ],
+  "3.10-bullseye": [
+   11,
+   10,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   9,
+   11,
+   11,
+   11
+  ],
+  "3.11-alpine3.21": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.11-alpine3.22": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.11-slim-bookworm": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "3.11-slim-bullseye": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "3.11-bookworm": [
+   7,
+   6,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   6,
+   7,
+   7,
+   7
+  ],
+  "3.11-bullseye": [
+   11,
+   10,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   9,
+   11,
+   11,
+   11
+  ],
+  "3.12-alpine3.21": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.12-alpine3.22": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.12-slim-bookworm": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "3.12-slim-bullseye": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "3.12-bookworm": [
+   7,
+   6,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   6,
+   7,
+   7,
+   7
+  ],
+  "3.12-bullseye": [
+   11,
+   10,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   9,
+   11,
+   11,
+   11
+  ],
+  "3.13-alpine3.21": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.13-alpine3.22": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.13-slim-bookworm": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "3.13-slim-bullseye": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "3.13-bookworm": [
+   7,
+   6,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   6,
+   7,
+   7,
+   7
+  ],
+  "3.13-bullseye": [
+   11,
+   10,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   9,
+   11,
+   11,
+   11
+  ],
+  "3.14-rc-alpine3.21": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.14-rc-alpine3.22": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "3.14-rc-slim-bookworm": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "3.14-rc-slim-bullseye": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "3.14-rc-bookworm": [
+   7,
+   6,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   6,
+   7,
+   7,
+   7
+  ],
+  "3.14-rc-bullseye": [
+   11,
+   10,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   9,
+   11,
+   11,
+   11
+  ]
+ },
+ "dates": [
+  "2026-07-23",
+  "2026-07-30",
+  "2026-08-06",
+  "2026-08-13",
+  "2026-08-20",
+  "2026-08-27",
+  "2026-09-03",
+  "2026-09-10",
+  "2026-09-17",
+  "2026-09-24",
+  "2026-10-01",
+  "2026-10-08",
+  "2026-10-15",
+  "2026-10-22",
+  "2026-10-29",
+  "2026-11-05",
+  "2026-11-12",
+  "2026-11-19",
+  "2026-11-26",
+  "2026-12-03",
+  "2026-12-10",
+  "2026-12-13"
+ ],
+ "triage": {
+  "CVSS>=7": {
+   "Full": {
+    "flagged_mean": 179.0,
+    "positives_mean": 10.0,
+    "hits_mean": 3.5,
+    "recall": 0.35,
+    "precision": 0.019553072625698324
+   },
+   "Slim": {
+    "flagged_mean": 16.333333333333332,
+    "positives_mean": 2.0,
+    "hits_mean": 1.0,
+    "recall": 0.5,
+    "precision": 0.061224489795918366
+   },
+   "Alpine": {
+    "flagged_mean": 1.0,
+    "positives_mean": 0.0,
+    "hits_mean": 0.0,
+    "recall": null,
+    "precision": 0.0
+   },
+   "all": {
+    "flagged": 248,
+    "positives": 13,
+    "hits": 5,
+    "recall": 0.38461538461538464,
+    "precision": 0.020161290322580645
+   }
+  },
+  "CVSS>=9": {
+   "Full": {
+    "flagged_mean": 10.0,
+    "positives_mean": 10.0,
+    "hits_mean": 0.5,
+    "recall": 0.05,
+    "precision": 0.05
+   },
+   "Slim": {
+    "flagged_mean": 2.5,
+    "positives_mean": 2.0,
+    "hits_mean": 0.5,
+    "recall": 0.25,
+    "precision": 0.2
+   },
+   "Alpine": {
+    "flagged_mean": 0.0,
+    "positives_mean": 0.0,
+    "hits_mean": 0.0,
+    "recall": null,
+    "precision": null
+   },
+   "all": {
+    "flagged": 12,
+    "positives": 13,
+    "hits": 1,
+    "recall": 0.07692307692307693,
+    "precision": 0.08333333333333333
+   }
+  },
+  "EPSS>=0.1": {
+   "Full": {
+    "flagged_mean": 9.0,
+    "positives_mean": 10.0,
+    "hits_mean": 9.0,
+    "recall": 0.9,
+    "precision": 1.0
+   },
+   "Slim": {
+    "flagged_mean": 2.0,
+    "positives_mean": 2.0,
+    "hits_mean": 2.0,
+    "recall": 1.0,
+    "precision": 1.0
+   },
+   "Alpine": {
+    "flagged_mean": 0.0,
+    "positives_mean": 0.0,
+    "hits_mean": 0.0,
+    "recall": null,
+    "precision": null
+   },
+   "all": {
+    "flagged": 12,
+    "positives": 13,
+    "hits": 12,
+    "recall": 0.9230769230769231,
+    "precision": 1.0
+   }
+  },
+  "EPSS>=0.01": {
+   "Full": {
+    "flagged_mean": 150.66666666666666,
+    "positives_mean": 10.0,
+    "hits_mean": 10.0,
+    "recall": 1.0,
+    "precision": 0.06637168141592921
+   },
+   "Slim": {
+    "flagged_mean": 26.333333333333332,
+    "positives_mean": 2.0,
+    "hits_mean": 2.0,
+    "recall": 1.0,
+    "precision": 0.0759493670886076
+   },
+   "Alpine": {
+    "flagged_mean": 1.1666666666666667,
+    "positives_mean": 0.0,
+    "hits_mean": 0.0,
+    "recall": null,
+    "precision": 0.0
+   },
+   "all": {
+    "flagged": 177,
+    "positives": 13,
+    "hits": 13,
+    "recall": 1.0,
+    "precision": 0.07344632768361582
+   }
+  },
+  "KEV": {
+   "Full": {
+    "flagged_mean": 1.0,
+    "positives_mean": 10.0,
+    "hits_mean": 1.0,
+    "recall": 0.1,
+    "precision": 1.0
+   },
+   "Slim": {
+    "flagged_mean": 0.0,
+    "positives_mean": 2.0,
+    "hits_mean": 0.0,
+    "recall": 0.0,
+    "precision": null
+   },
+   "Alpine": {
+    "flagged_mean": 0.0,
+    "positives_mean": 0.0,
+    "hits_mean": 0.0,
+    "recall": null,
+    "precision": null
+   },
+   "all": {
+    "flagged": 1,
+    "positives": 13,
+    "hits": 1,
+    "recall": 0.07692307692307693,
+    "precision": 1.0
+   }
+  },
+  "CVSS>=7 or EPSS>=0.01": {
+   "Full": {
+    "flagged_mean": 269.1666666666667,
+    "positives_mean": 10.0,
+    "hits_mean": 10.0,
+    "recall": 1.0,
+    "precision": 0.03715170278637771
+   },
+   "Slim": {
+    "flagged_mean": 28.833333333333332,
+    "positives_mean": 2.0,
+    "hits_mean": 2.0,
+    "recall": 1.0,
+    "precision": 0.06936416184971098
+   },
+   "Alpine": {
+    "flagged_mean": 1.1666666666666667,
+    "positives_mean": 0.0,
+    "hits_mean": 0.0,
+    "recall": null,
+    "precision": 0.0
+   },
+   "all": {
+    "flagged": 353,
+    "positives": 13,
+    "hits": 13,
+    "recall": 1.0,
+    "precision": 0.036827195467422094
+   }
+  }
+ },
+ "outcome_total_unique": 13,
+ "kev_cases": [
+  {
+   "cve": "CVE-2025-48384",
+   "added": "2025-08-25",
+   "cvss": 7.9,
+   "epss_series": {
+    "2026-07-23": 0.02775,
+    "2026-08-20": 0.04109,
+    "2026-09-17": 0.04109,
+    "2026-10-15": 0.04379,
+    "2026-11-12": 0.04484,
+    "2026-12-10": 0.04508,
+    "2026-12-13": 0.03852
+   },
+   "images": [
+    "3.10-bookworm",
+    "3.10-bullseye",
+    "3.11-bookworm",
+    "3.11-bullseye",
+    "3.12-bookworm",
+    "3.12-bullseye",
+    "3.13-bookworm",
+    "3.13-bullseye",
+    "3.14-rc-bookworm",
+    "3.14-rc-bullseye",
+    "3.9-bookworm",
+    "3.9-bullseye"
+   ]
+  }
+ ],
+ "size_unique_spearman": 0.8672007755706186,
+ "family_stats": {
+  "Full": {
+   "unique_med": 1287.5,
+   "unique_min": 973,
+   "unique_max": 1602,
+   "arm64_med": 356.9937135,
+   "ge7_med": 179.0,
+   "epss01_med": 9.0
+  },
+  "Slim": {
+   "unique_med": 61.5,
+   "unique_min": 49,
+   "unique_max": 70,
+   "arm64_med": 44.432727,
+   "ge7_med": 16.5,
+   "epss01_med": 2.0
+  },
+  "Alpine": {
+   "unique_med": 1.0,
+   "unique_min": 0,
+   "unique_max": 4,
+   "arm64_med": 19.8954925,
+   "ge7_med": 1.0,
+   "epss01_med": 0.0
+  }
+ }
+}
