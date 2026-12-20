@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1020 354" width="1020" height="354">
+<title id="title">Shared and scanner-exclusive CVEs</title><desc id="description">Distinct CVEs per image. Each OS panel has its own vertical scale.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" fill="#16263b">
+<text x="24" y="31" font-size="22" font-weight="bold">Shared and scanner-exclusive CVEs</text>
+<text x="24" y="57" font-size="12">Distinct CVEs per image. Each OS panel has its own vertical scale.</text>
+<rect x="24" y="72" width="14" height="14" fill="#287a5b"/>
+<text x="44" y="84" font-size="12">Shared</text>
+<rect x="152" y="72" width="14" height="14" fill="#1764a0"/>
+<text x="172" y="84" font-size="12">Trivy only</text>
+<rect x="280" y="72" width="14" height="14" fill="#af5100"/>
+<text x="300" y="84" font-size="12">Grype only</text>
+<text x="60" y="117" font-size="16" font-weight="bold">alpine3.21</text>
+<line x1="60" y1="292.00" x2="486" y2="292.00" stroke="#bdc9d6"/>
+<text x="52" y="296.00" text-anchor="end" font-size="11">0</text>
+<line x1="60" y1="253.00" x2="486" y2="253.00" stroke="#bdc9d6"/>
+<text x="52" y="257.00" text-anchor="end" font-size="11">20</text>
+<line x1="60" y1="214.00" x2="486" y2="214.00" stroke="#bdc9d6"/>
+<text x="52" y="218.00" text-anchor="end" font-size="11">40</text>
+<line x1="60" y1="175.00" x2="486" y2="175.00" stroke="#bdc9d6"/>
+<text x="52" y="179.00" text-anchor="end" font-size="11">60</text>
+<line x1="60" y1="136.00" x2="486" y2="136.00" stroke="#bdc9d6"/>
+<text x="52" y="140.00" text-anchor="end" font-size="11">80</text>
+<text x="95.50" y="309" text-anchor="middle" font-size="11">3.9</text>
+<rect x="76.50" y="290.05" width="10.67" height="1.9500" fill="#287a5b"><title>alpine3.21, 3.9, Shared: 1</title></rect>
+<rect x="89.17" y="268.60" width="10.67" height="23.4000" fill="#1764a0"><title>alpine3.21, 3.9, Trivy only: 12</title></rect>
+<rect x="101.83" y="141.85" width="10.67" height="150.1500" fill="#af5100"><title>alpine3.21, 3.9, Grype only: 77</title></rect>
+<text x="166.50" y="309" text-anchor="middle" font-size="11">3.10</text>
+<rect x="147.50" y="290.05" width="10.67" height="1.9500" fill="#287a5b"><title>alpine3.21, 3.10, Shared: 1</title></rect>
+<rect x="160.17" y="270.55" width="10.67" height="21.4500" fill="#1764a0"><title>alpine3.21, 3.10, Trivy only: 11</title></rect>
+<rect x="172.83" y="143.80" width="10.67" height="148.2000" fill="#af5100"><title>alpine3.21, 3.10, Grype only: 76</title></rect>
+<text x="237.50" y="309" text-anchor="middle" font-size="11">3.11</text>
+<rect x="218.50" y="290.05" width="10.67" height="1.9500" fill="#287a5b"><title>alpine3.21, 3.11, Shared: 1</title></rect>
+<rect x="231.17" y="272.50" width="10.67" height="19.5000" fill="#1764a0"><title>alpine3.21, 3.11, Trivy only: 10</title></rect>
+<rect x="243.83" y="145.75" width="10.67" height="146.2500" fill="#af5100"><title>alpine3.21, 3.11, Grype only: 75</title></rect>
+<text x="308.50" y="309" text-anchor="middle" font-size="11">3.12</text>
+<rect x="289.50" y="290.05" width="10.67" height="1.9500" fill="#287a5b"><title>alpine3.21, 3.12, Shared: 1</title></rect>
+<rect x="302.17" y="280.30" width="10.67" height="11.7000" fill="#1764a0"><title>alpine3.21, 3.12, Trivy only: 6</title></rect>
+<rect x="314.83" y="145.75" width="10.67" height="146.2500" fill="#af5100"><title>alpine3.21, 3.12, Grype only: 75</title></rect>
+<text x="379.50" y="309" text-anchor="middle" font-size="11">3.13</text>
+<rect x="360.50" y="290.05" width="10.67" height="1.9500" fill="#287a5b"><title>alpine3.21, 3.13, Shared: 1</title></rect>
+<rect x="373.17" y="280.30" width="10.67" height="11.7000" fill="#1764a0"><title>alpine3.21, 3.13, Trivy only: 6</title></rect>
+<rect x="385.83" y="145.75" width="10.67" height="146.2500" fill="#af5100"><title>alpine3.21, 3.13, Grype only: 75</title></rect>
+<text x="450.50" y="309" text-anchor="middle" font-size="11">3.14-rc</text>
+<rect x="431.50" y="290.05" width="10.67" height="1.9500" fill="#287a5b"><title>alpine3.21, 3.14-rc, Shared: 1</title></rect>
+<rect x="444.17" y="280.30" width="10.67" height="11.7000" fill="#1764a0"><title>alpine3.21, 3.14-rc, Trivy only: 6</title></rect>
+<rect x="456.83" y="147.70" width="10.67" height="144.3000" fill="#af5100"><title>alpine3.21, 3.14-rc, Grype only: 74</title></rect>
+<text x="273.00" y="328" text-anchor="middle" font-size="11">Python label</text>
+<text x="570" y="117" font-size="16" font-weight="bold">alpine3.22</text>
+<line x1="570" y1="292.00" x2="996" y2="292.00" stroke="#bdc9d6"/>
+<text x="562" y="296.00" text-anchor="end" font-size="11">0</text>
+<line x1="570" y1="253.00" x2="996" y2="253.00" stroke="#bdc9d6"/>
+<text x="562" y="257.00" text-anchor="end" font-size="11">20</text>
+<line x1="570" y1="214.00" x2="996" y2="214.00" stroke="#bdc9d6"/>
+<text x="562" y="218.00" text-anchor="end" font-size="11">40</text>
+<line x1="570" y1="175.00" x2="996" y2="175.00" stroke="#bdc9d6"/>
+<text x="562" y="179.00" text-anchor="end" font-size="11">60</text>
+<line x1="570" y1="136.00" x2="996" y2="136.00" stroke="#bdc9d6"/>
+<text x="562" y="140.00" text-anchor="end" font-size="11">80</text>
+<text x="605.50" y="309" text-anchor="middle" font-size="11">3.9</text>
+<rect x="586.50" y="280.30" width="10.67" height="11.7000" fill="#287a5b"><title>alpine3.22, 3.9, Shared: 6</title></rect>
+<rect x="599.17" y="268.60" width="10.67" height="23.4000" fill="#1764a0"><title>alpine3.22, 3.9, Trivy only: 12</title></rect>
+<rect x="611.83" y="173.05" width="10.67" height="118.9500" fill="#af5100"><title>alpine3.22, 3.9, Grype only: 61</title></rect>
+<text x="676.50" y="309" text-anchor="middle" font-size="11">3.10</text>
+<rect x="657.50" y="280.30" width="10.67" height="11.7000" fill="#287a5b"><title>alpine3.22, 3.10, Shared: 6</title></rect>
+<rect x="670.17" y="270.55" width="10.67" height="21.4500" fill="#1764a0"><title>alpine3.22, 3.10, Trivy only: 11</title></rect>
+<rect x="682.83" y="175.00" width="10.67" height="117.0000" fill="#af5100"><title>alpine3.22, 3.10, Grype only: 60</title></rect>
+<text x="747.50" y="309" text-anchor="middle" font-size="11">3.11</text>
+<rect x="728.50" y="280.30" width="10.67" height="11.7000" fill="#287a5b"><title>alpine3.22, 3.11, Shared: 6</title></rect>
+<rect x="741.17" y="272.50" width="10.67" height="19.5000" fill="#1764a0"><title>alpine3.22, 3.11, Trivy only: 10</title></rect>
+<rect x="753.83" y="176.95" width="10.67" height="115.0500" fill="#af5100"><title>alpine3.22, 3.11, Grype only: 59</title></rect>
+<text x="818.50" y="309" text-anchor="middle" font-size="11">3.12</text>
+<rect x="799.50" y="280.30" width="10.67" height="11.7000" fill="#287a5b"><title>alpine3.22, 3.12, Shared: 6</title></rect>
+<rect x="812.17" y="280.30" width="10.67" height="11.7000" fill="#1764a0"><title>alpine3.22, 3.12, Trivy only: 6</title></rect>
+<rect x="824.83" y="176.95" width="10.67" height="115.0500" fill="#af5100"><title>alpine3.22, 3.12, Grype only: 59</title></rect>
+<text x="889.50" y="309" text-anchor="middle" font-size="11">3.13</text>
+<rect x="870.50" y="280.30" width="10.67" height="11.7000" fill="#287a5b"><title>alpine3.22, 3.13, Shared: 6</title></rect>
+<rect x="883.17" y="280.30" width="10.67" height="11.7000" fill="#1764a0"><title>alpine3.22, 3.13, Trivy only: 6</title></rect>
+<rect x="895.83" y="176.95" width="10.67" height="115.0500" fill="#af5100"><title>alpine3.22, 3.13, Grype only: 59</title></rect>
+<text x="960.50" y="309" text-anchor="middle" font-size="11">3.14-rc</text>
+<rect x="941.50" y="280.30" width="10.67" height="11.7000" fill="#287a5b"><title>alpine3.22, 3.14-rc, Shared: 6</title></rect>
+<rect x="954.17" y="280.30" width="10.67" height="11.7000" fill="#1764a0"><title>alpine3.22, 3.14-rc, Trivy only: 6</title></rect>
+<rect x="966.83" y="178.90" width="10.67" height="113.1000" fill="#af5100"><title>alpine3.22, 3.14-rc, Grype only: 58</title></rect>
+<text x="783.00" y="328" text-anchor="middle" font-size="11">Python label</text>
+</g></svg>
