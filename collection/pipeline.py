@@ -8,9 +8,9 @@ import stat
 import sys
 from contextlib import contextmanager
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, mkdtemp
 
-from . import commands, database, environment
+from . import bullseye_archive, commands, database, environment
 from .catalog import REPOSITORY
 from .core import (START, SUMS, CollectionError, CommandError, Stages, attempt_result, attempts,
                    check_space, directory_path, files_under, manifest_entries, open_directory, read_json,
@@ -99,26 +99,79 @@ def run_inventory(root):
     return set(files_under(root, skip_directories=("work",))) - {LOCK, SUMS, FINAL_TEMP}
 
 
-def preserve_context(item, folder):
+def preserve_context(item, folder, policy=None):
     source = REPOSITORY / item["dockerfile"]
     require(source.resolve() == source, f"Historical input is a symbolic link: {source}")
     target = folder / "Dockerfile"
-    shutil.copyfile(source, target)
-    require(sha256(target) == item["dockerfile_sha256"], f"Historical input changed: {source}")
-    write_json(folder / "input.json", item)
+    if policy is None:
+        shutil.copyfile(source, target)
+        require(sha256(target) == item["dockerfile_sha256"], f"Historical input changed: {source}")
+        write_json(folder / "input.json", item)
+        return
+    original = source.read_bytes()
+    require(sha256_bytes(original) == f"sha256:{item['dockerfile_sha256']}", f"Historical input changed: {source}")
+    derived = bullseye_archive.derive(original, item["os_variant"])
+    require(sha256_bytes(derived) == f"sha256:{item['derived_dockerfile_sha256']}",
+            f"Derived Dockerfile changed since the run was planned: {source}")
+    (folder / "Dockerfile.original").write_bytes(original)
+    target.write_bytes(derived)
+    (folder / "Dockerfile.diff").write_bytes(bullseye_archive.diff(original, derived))
+    write_json(folder / "input.json", dict(item, build_context_policy=policy))
 
 
-def capture_base(folder, runner):
-    """Collect optional registry evidence pinned to the reference observed by BuildKit."""
+def prepare_apt_validation(output):
+    """Write fresh validation inputs without starting Docker or accessing package repositories."""
+    require(not any((parent / "run.json").exists() or (parent / SUMS).exists()
+                    for parent in (output, *output.parents)),
+            f"Validation output cannot be inside an existing experiment: {output}")
+    variants = tuple(bullseye_archive.BASES)
+    policy = bullseye_archive.policy_for(variants)
+    with open_directory(output, create=True) as output_fd:
+        name = Path(mkdtemp(prefix="bullseye-apt-validation.", dir=f"/proc/self/fd/{output_fd}")).name
+    root = output / name
+    write_json(root / "validation-plan.json", {
+        "created_utc": timestamp(), "python_version": "3.9", "policy": policy,
+        "collector_sha256": collector_hashes(),
+    })
+    for variant in variants:
+        folder = root / variant
+        folder.mkdir()
+        source = Path("downloaded", "3.9", variant, "Dockerfile")
+        path = REPOSITORY / source
+        original = path.read_bytes()
+        derived = bullseye_archive.derive(original, variant)
+        preserve_context({
+            "python_version": "3.9", "os_variant": variant, "os_family": "debian",
+            "dockerfile": source.as_posix(), "dockerfile_sha256": sha256_bytes(original).removeprefix("sha256:"),
+            "derived_dockerfile_sha256": sha256_bytes(derived).removeprefix("sha256:"),
+        }, folder, policy)
+        (folder / "Dockerfile.apt-validation").write_text(
+            bullseye_archive.validation_dockerfile(original, variant), encoding="utf-8",
+        )
+    write_manifest(root, root / "INPUT-SHA256SUMS", list(files_under(root)))
+    return root
+
+
+def capture_base(folder, runner, expected=None):
+    """Require registry identity evidence for pinned bases; preserve optional evidence for other builds."""
     log = (folder / "build.stderr.log").read_text(encoding="utf-8", errors="replace")
     reference = re.search(r"\bFROM ([^\s]+@sha256:[0-9a-f]{64})(?=\s|$)", log)
     if not reference:
+        require(expected is None, "No resolved pinned base reference in the BuildKit log")
         write_json(folder / "base-provenance.json", {"status": "unavailable", "reason": "No resolved FROM line"})
         return
 
     resolved = reference[1]
     repository, digest = resolved.rsplit("@", 1)
     evidence = {"reference": resolved}
+    if expected is not None:
+        pinned = bullseye_archive.pinned_reference(expected)
+        pinned_repository, index_digest = pinned.rsplit("@", 1)
+        require(repository in (pinned_repository, pinned_repository.rsplit(":", 1)[0])
+                and digest in (index_digest, expected["platform_manifest_digest"]),
+                f"BuildKit base {resolved} differs from the pinned base {pinned}")
+        repository, digest = pinned_repository, index_digest
+        evidence.update(pinned_reference=pinned, platform=commands.PLATFORM)
 
     def fetch(name, argv):
         return runner.run(name, ["docker", "buildx", "imagetools", "inspect", *argv],
@@ -132,12 +185,22 @@ def capture_base(folder, runner):
         return object_value(read_json(raw), name)
 
     try:
-        raw = manifest("base-resolved-manifest", resolved, digest)
+        raw = manifest("base-resolved-manifest", f"{repository}@{digest}", digest)
+        require(expected is None or "manifests" in raw, "Pinned base did not resolve to a registry index")
+        platform_manifest = raw
         if "manifests" in raw:
+            evidence["registry_index_digest"] = digest
             candidates = [entry for entry in raw["manifests"] if platform_matches(entry.get("platform", {}))]
             require(len(candidates) == 1, f"Cannot identify a unique linux/amd64 base for {resolved}")
             digest = digest_value(candidates[0].get("digest"), "base platform digest")
-            manifest("base-linux-amd64-manifest", f"{repository}@{digest}", digest)
+            if expected is not None:
+                require(digest == expected["platform_manifest_digest"], "Unexpected pinned amd64 manifest digest")
+            platform_manifest = manifest("base-linux-amd64-manifest", f"{repository}@{digest}", digest)
+        if expected is not None:
+            config_descriptor = object_value(platform_manifest.get("config"), "base configuration descriptor")
+            require(config_descriptor.get("digest") == expected["image_config_digest"],
+                    "Unexpected base image configuration digest in the pinned amd64 manifest")
+            evidence["image_config_digest"] = config_descriptor["digest"]
         configuration = fetch("base-linux-amd64-config",
                               ["--format", "{{json .Image}}", f"{repository}@{digest}"])
         config = object_value(read_json(configuration), "base configuration")
@@ -148,18 +211,25 @@ def capture_base(folder, runner):
             digest_value(layer, "base image layer")
         evidence.update(status="captured", platform_manifest_digest=digest, diff_ids=layers)
     except (CommandError, CollectionError) as exc:
-        if any(fragment in str(exc).lower() for fragment in ("no space left", "quota exceeded")):
+        if expected is not None or any(fragment in str(exc).lower() for fragment in ("no space left", "quota exceeded")):
             raise
         evidence.update(status="unavailable", reason=str(exc))
     write_json(folder / "base-provenance.json", evidence)
 
 
-def build_image(item, root, context, folder, runner, reserve):
+def build_image(item, root, context, folder, runner, reserve, policy=None):
     environment.check_docker_space(runner.execution, reserve)
     tag = (f"python-historical-{item['python_version']}-{item['os_variant']}:"
            f"{root.name.lower()}-{folder.name}")
     runner.run("build", commands.build(context, folder, tag, runner.execution["builder"]),
                env={"BUILDX_METADATA_PROVENANCE": "max"})
+    if policy is not None:
+        log = (folder / "build.stderr.log").read_text(encoding="utf-8", errors="replace")
+        checks = bullseye_archive.verified_update_lines(log, item["os_variant"])
+        write_json(folder / "apt-security-verification.json", {
+            "policy": policy["name"], "inrelease": policy["security_inrelease"],
+            "successful_update_checks": checks,
+        })
     metadata = object_value(read_json(folder / "buildx-build.json"), "Buildx metadata")
     iid = digest_value((folder / "buildx.iid").read_text(encoding="utf-8").strip(), "Buildx image ID")
     inspection = runner.run("image-inspect", ["docker", "image", "inspect", tag],
@@ -171,7 +241,7 @@ def build_image(item, root, context, folder, runner, reserve):
             candidates.add(digest_value(metadata[key], key))
     require(iid in candidates, "Buildx image ID disagrees with build metadata and inspection")
     write_json(folder / "build-identity.json", {"tag": tag, "docker_image_id": image["Id"], "buildx_iid": iid})
-    capture_base(folder, runner)
+    capture_base(folder, runner, policy["base_images"][item["os_variant"]] if policy else None)
 
 
 def export_image(build, folder, runner, reserve):
@@ -261,6 +331,13 @@ def verify_stage_outputs(plan, stages):
             required.add("execution.json")
         if plan["schema_version"] >= 2 and stage.name == "export":
             required.update(("image-archive-oci-index.json", "image-inspect-before-save.json"))
+        if plan.get("build_context_policy"):
+            if stage.name == "context":
+                required.update(("Dockerfile.original", "Dockerfile.diff"))
+            if stage.name == "build":
+                required.update(("apt-security-verification.json", "base-provenance.json",
+                                 "base-resolved-manifest.json", "base-linux-amd64-manifest.json",
+                                 "base-linux-amd64-config.json"))
         missing = required - entries.keys()
         require(not missing, f"Completed stage is missing required outputs at {folder}: {', '.join(sorted(missing))}")
 
@@ -313,9 +390,10 @@ def work_session(work_root, needed):
 
 def execute_pending(root, plan, stages):
     reserve = plan["reserve_bytes"]
+    policy = plan.get("build_context_policy")
     environment_reused = Path("environment") in stages.completed
     for item in plan["images"]:
-        stages.execute(image_path(item) / "context", lambda folder, _: preserve_context(item, folder))
+        stages.execute(image_path(item) / "context", lambda folder, _: preserve_context(item, folder, policy))
     preflight = stages.execute(Path("environment"), lambda folder, runner:
                                environment.capture_environment(folder, runner, plan["containerd_root"]))
     pending = {stage.name for stage in run_stages(plan) if stage not in stages.completed}
@@ -344,7 +422,7 @@ def execute_pending(root, plan, stages):
                     database.check_freshness(identity, tool)
             context = stages.completed[path / "context"][0]
             build = stages.execute(path / "build", lambda folder, runner:
-                                    build_image(item, root, context, folder, runner, reserve))
+                                    build_image(item, root, context, folder, runner, reserve, policy))
             export = stages.execute(path / "export", lambda folder, runner:
                                     export_image(build, folder, runner, reserve))
             reports = {}

@@ -46,6 +46,38 @@ The CLI prints the new run directory before collection starts. It preserves all 
 
 Builds have a four-hour deadline by default (`--build-timeout-hours`). Other subprocesses have a 30-minute deadline (`--command-timeout-minutes`); Trivy also has its own 15-minute limit. Configure deadlines at launch; a resume uses the original values.
 
+### Bullseye security archive
+
+On Debian 11 Bullseye, the retired security mirror can still advertise packages whose files are only available in the Debian archive. For an explicitly authorized **new** Bullseye-only run, use `--os-variant bullseye --os-variant slim-bullseye --bullseye-security-archive`. The option rejects mixed selections, including `--os-family debian` on its own. The context preserves `Dockerfile.original`, the build input `Dockerfile`, `Dockerfile.diff`, and both Dockerfile hashes and the policy version in `input.json`. The historical files and older run plans remain usable as evidence; a run in progress still requires its original collector fingerprint.
+
+The policy pins the original official base tags to verified registry index digests and records the separate `linux/amd64` platform manifest and configuration digests. It changes only the active `bullseye-security` entry from `http://deb.debian.org/debian-security` to `http://archive.debian.org/debian-security`. Main and updates keep their original URLs. HTTP preserves the inherited transport while the Slim base bootstraps CA certificates. APT signature, package integrity, and Release validity checks keep their defaults. Each update starts with an empty list directory, treats any retrieval error as fatal, and logs the two regular `InRelease` hashes and a successful checksum check for the expected signed security `InRelease` before using the package indexes. The pinned security release is dated September 12, 2026 and has no `Valid-Until` field. A changed release stops the build for review. The original Dockerfile cleanup still removes indexes, and the verification writes no files into the resulting image.
+
+#### Isolated APT validation before collection
+
+After approval, run the following from the repository root. The preparation subcommand creates two checksummed contexts and does not invoke Docker. The builds use the corresponding historical Python 3.9 dependency blocks, including both Slim transactions, and download and verify the two BlueZ packages that returned 404 in the failed build. They export only APT evidence into a fresh sibling directory for each variant. No CPython compilation, scanner, or database operation is involved.
+
+```bash
+(
+  set -eu
+  EXPERIMENTS="$HOME/workspace/research/python-containers-experiments"
+  VALIDATION="$(python3 -B -m collection prepare-bullseye-apt-validation --output-dir "$EXPERIMENTS")"
+  echo "Validation directory: $VALIDATION"
+  (cd "$VALIDATION" && sha256sum --check --strict INPUT-SHA256SUMS)
+  BUILDER="$(docker context show)"
+  for variant in bullseye slim-bullseye; do
+    BUILDX_METADATA_PROVENANCE=max docker buildx build --builder "$BUILDER" \
+      --platform linux/amd64 --pull --no-cache --progress=plain --target evidence \
+      --metadata-file "$VALIDATION/$variant.buildx.json" \
+      --output "type=local,dest=$VALIDATION/$variant.evidence" \
+      --file "$VALIDATION/$variant/Dockerfile.apt-validation" "$VALIDATION/$variant" \
+      >"$VALIDATION/$variant.build.log" 2>&1
+  done
+  (cd "$VALIDATION" && find . -type f ! -path './SHA256SUMS' -exec sha256sum {} + > SHA256SUMS)
+)
+```
+
+Review both build logs and the exported `InRelease` files before authorizing collection. A repository retrieval, signature, validity, digest, or package error is a validation failure. For the interrupted December 19 Debian run, retain its completed 3.9 Bookworm image and failed Bullseye attempt. Start separate runs for the 12 Bullseye configurations, the five remaining full Bookworm configurations (explicitly select `3.10` through `3.14-rc`), and the six Slim Bookworm configurations. Use the original pilot snapshot and the 120-hour limit for all three.
+
 ### Database policy
 
 - `--init-db` resolves the Trivy database OCI tag to a digest and downloads that digest. An explicit `grype db update` populates an empty cache during setup. Scan commands do not request any database updates; Trivy also skips the Java database and uses offline scan mode.

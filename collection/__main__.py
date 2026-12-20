@@ -8,11 +8,13 @@ import sys
 from pathlib import Path
 from tempfile import mkdtemp
 
-from . import commands, database
+from . import bullseye_archive, commands, database
 from .catalog import REPOSITORY, VARIANT, VERSION, discover, select
 from .core import (CollectionError, directory_path, error_text, open_directory, read_json, require, timestamp,
                    utc_now, write_json)
-from .pipeline import IMAGE_STAGES, collector_hashes, describe_status, run_lock, run_pipeline, status_lock
+from .pipeline import (IMAGE_STAGES, collector_hashes, describe_status, prepare_apt_validation, run_lock,
+                       run_pipeline, status_lock)
+from .validation import sha256_bytes
 
 RUN_ID = re.compile(r"\d{8}T\d{6}Z\.[a-z0-9_]+")
 PLAN_SCHEMA = 2
@@ -49,6 +51,8 @@ def parser():
     run.add_argument("--output-dir", required=True, type=Path, metavar="DIRECTORY",
                      help="external parent directory for the new run")
     run.add_argument("--dry-run", action="store_true", help="print the plan without writing or running commands")
+    run.add_argument("--bullseye-security-archive", action="store_true",
+                     help="use the pinned Debian security archive for a Bullseye-only selection")
     snapshots = run.add_mutually_exclusive_group()
     snapshots.add_argument("--reuse-db", type=Path, metavar="RUN_DIRECTORY",
                            help="use a verified snapshot from the pilot or a previous collector run")
@@ -68,6 +72,10 @@ def parser():
     resume.add_argument("--retry-failed", action="store_true", help="allow new attempts after failures/interruption")
     status = subcommands.add_parser("status", help="show recorded run, image and stage states as JSON")
     status.add_argument("run_directory", type=Path)
+    validation = subcommands.add_parser("prepare-bullseye-apt-validation",
+                                        help="write two isolated APT-only build contexts without running Docker")
+    validation.add_argument("--output-dir", required=True, type=Path, metavar="DIRECTORY",
+                            help="external parent directory for the new validation inputs")
     return cli
 
 
@@ -84,7 +92,7 @@ def new_plan(options, configurations, output):
         require(not output.is_relative_to(source), f"Run output cannot be inside its source snapshot: {source}")
     mode = "reuse" if source else "initialize" if options.init_db else "unspecified"
     require(options.dry_run or mode != "unspecified", "Select --reuse-db or explicitly authorize --init-db")
-    return {
+    plan = {
         "schema_version": PLAN_SCHEMA, "repository": str(REPOSITORY),
         "output_parent": str(output), "platform": commands.PLATFORM,
         "created_utc": timestamp(), "collector_sha256": collector_hashes(),
@@ -98,6 +106,12 @@ def new_plan(options, configurations, output):
                      "max_age_hours": options.db_max_age_hours, "automatic_updates": False,
                      "grype_hash_validation": True, "java_database": False},
     }
+    if options.bullseye_security_archive:
+        plan["build_context_policy"] = bullseye_archive.policy_for([item.variant for item in configurations])
+        for item, configuration in zip(plan["images"], configurations, strict=True):
+            derived = bullseye_archive.derive(configuration.dockerfile.read_bytes(), configuration.variant)
+            item["derived_dockerfile_sha256"] = sha256_bytes(derived).removeprefix("sha256:")
+    return plan
 
 
 def display_plan(plan):
@@ -107,6 +121,8 @@ def display_plan(plan):
     print(f"Database mode: {database_plan['mode']}; maximum age: {database_plan['max_age_hours']} hours")
     if database_plan["source"]:
         print(f"Snapshot source: {database_plan['source']}")
+    if policy := plan.get("build_context_policy"):
+        print(f"Build context policy: {policy['name']}; security repository: {policy['archive_repository']}")
     print("Per-image stages: " + " -> ".join(IMAGE_STAGES))
     for item in plan["images"]:
         print(f"{item['python_version']:8} {item['os_variant']:16} {item['os_family']:8} {item['dockerfile']}")
@@ -128,12 +144,20 @@ def load_plan(root):
                 and (version, variant) not in seen, f"Invalid historical configuration in run plan: {item}")
         seen.add((version, variant))
     require(seen, f"Run plan has no configurations: {root / 'run.json'}")
+    if "build_context_policy" in plan:
+        require(plan["build_context_policy"] == bullseye_archive.policy_for([variant for _, variant in seen]),
+                f"Unsupported or altered build context policy: {root / 'run.json'}")
+        require(all(re.fullmatch(r"[0-9a-f]{64}", item.get("derived_dockerfile_sha256", ""))
+                    for item in plan["images"]), f"Missing derived Dockerfile checksums: {root / 'run.json'}")
     return plan
 
 
 def main(argv=None):
     options = parser().parse_args(argv)
     try:
+        if options.command == "prepare-bullseye-apt-validation":
+            print(prepare_apt_validation(external_path(options.output_dir)))
+            return 0
         if options.command in ("list", "run"):
             configurations = select(discover(), options.python_version, options.os_variant, options.os_family)
             require(configurations, "No historical configurations match the selection")
