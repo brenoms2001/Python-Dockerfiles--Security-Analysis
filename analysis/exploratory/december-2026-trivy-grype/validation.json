@@ -9,7 +9,6 @@
     "sha256": "791c60c8d9c840fd542b92ff5d5afb73cfbc0e470fac8b12d8446b08505b8e0f",
     "size_bytes": 10491
   },
-  "repository_revision": "136524c329081e2b2e4ced8794d9a9fcef165085",
   "repository_working_tree_status": "",
   "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
   "analysis_platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
@@ -161,8 +160,6 @@
     "created_utc": "2026-12-20T02:03:46Z",
     "path": "collection-catalog.json"
   },
-  "original_script_sha256": "9ed3e6b3feebf18a5360e7999206f808001f8e1fd14fe56d57a78b9f55394250",
-  "original_validation_sha256": "70b521b0cffea3220d82b5b69a8586452980466e2700e61ecc1cf40693b09952",
   "original_effective_command_template": [
     "python3",
     "<comparison-script>",
@@ -176,7 +173,6 @@
   "provenance_scope": "Catalog-relative references and selected scanner options are retained. Host paths, command environments, and unrelated configuration are omitted.",
   "selected_runs": {
     "20261218T222041Z.1dvtqt7s": {
-      "source_revision": "4dc1479556ebb5ec560905e992c2a1fa9e793fa8",
       "source_working_tree_status": "",
       "source_working_tree_status_reference": {
         "path": "20261218T222041Z.1dvtqt7s/environment/attempt-000001/git-status.stdout.log",
@@ -261,7 +257,6 @@
       }
     },
     "20261219T021149Z.z1omjnob": {
-      "source_revision": "4dc1479556ebb5ec560905e992c2a1fa9e793fa8",
       "source_working_tree_status": "",
       "source_working_tree_status_reference": {
         "path": "20261219T021149Z.z1omjnob/environment/attempt-000001/git-status.stdout.log",
@@ -346,7 +341,6 @@
       }
     },
     "20261219T035425Z.hgy5f9wq": {
-      "source_revision": "4dc1479556ebb5ec560905e992c2a1fa9e793fa8",
       "source_working_tree_status": " M collection/README.md\n M collection/__main__.py\n M collection/pipeline.py\n?? collection/bullseye_archive.py\n?? collection/tests/test_bullseye_archive.py\n",
       "source_working_tree_status_reference": {
         "path": "20261219T035425Z.hgy5f9wq/environment/attempt-000001/git-status.stdout.log",
@@ -431,7 +425,6 @@
       }
     },
     "20261219T110321Z.epudp6rj": {
-      "source_revision": "4dc1479556ebb5ec560905e992c2a1fa9e793fa8",
       "source_working_tree_status": " M collection/README.md\n M collection/__main__.py\n M collection/pipeline.py\n?? collection/bullseye_archive.py\n?? collection/tests/test_bullseye_archive.py\n",
       "source_working_tree_status_reference": {
         "path": "20261219T110321Z.epudp6rj/environment/attempt-000001/git-status.stdout.log",
@@ -516,7 +509,6 @@
       }
     },
     "20261219T134116Z.yur5spzy": {
-      "source_revision": "4dc1479556ebb5ec560905e992c2a1fa9e793fa8",
       "source_working_tree_status": " M collection/README.md\n M collection/__main__.py\n M collection/pipeline.py\n?? collection/bullseye_archive.py\n?? collection/tests/test_bullseye_archive.py\n",
       "source_working_tree_status_reference": {
         "path": "20261219T134116Z.yur5spzy/environment/attempt-000001/git-status.stdout.log",
@@ -8785,7 +8777,6 @@
       "exit_code": 0,
       "started_utc": "2026-12-20T19:59:32+00:00",
       "completed_utc": "2026-12-20T19:59:55+00:00",
-      "repository_revision": "136524c329081e2b2e4ced8794d9a9fcef165085",
       "script_sha256": "4a13a68442eae06863587be4f324b281b4e33eacecb83b881a71639de64e97e3",
       "input_layout": "Catalog and referenced inputs copied to a relocated temporary directory.",
       "working_directory": "Separate temporary directory outside the checkout and dataset.",

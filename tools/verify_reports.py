@@ -14,8 +14,8 @@ import sys
 DATASET_ID = "python-containers-december-2026-reconstruction"
 VERSION = "1.0.0"
 CATALOG_SHA256 = "fe5838e3f193b531066143c14b9c5b97db8017fb2cf174a04865b0b4315656cf"
-RECORDED_HEAD = "4dc1479556ebb5ec560905e992c2a1fa9e793fa8"
-PRESERVED_SOURCE = "5fb40818cd95164edb48c9cf5cbc84b9145f611b"
+# Pin the original descriptor without embedding its source repository revisions.
+DESCRIPTOR_SHA256 = "37b0eace17544cbfb6ae814cefcbafce515e018a9c4f421c2fe90c154614c91e"
 PLATFORM = "linux/amd64"
 TOOLS = ("trivy", "grype", "syft")
 RUNS = (
@@ -23,7 +23,6 @@ RUNS = (
     "20261219T035425Z.hgy5f9wq", "20261219T110321Z.epudp6rj",
     "20261219T134116Z.yur5spzy",
 )
-SOURCE_GROUPS = {RECORDED_HEAD: list(RUNS[:2]), PRESERVED_SOURCE: list(RUNS[2:])}
 PYTHON_VERSIONS = dict(zip(
     ("3.9", "3.10", "3.11", "3.12", "3.13", "3.14-rc"),
     ("3.9.23", "3.10.18", "3.11.13", "3.12.11", "3.13.5", "3.14.0b4"),
@@ -217,12 +216,12 @@ def verify(root):
     require(manifest["collection-catalog.json"] == CATALOG_SHA256, "Unexpected canonical catalog SHA-256")
     catalog = json_bytes(raw_catalog)
     catalog_matrix(catalog)
-    descriptor = json_bytes(read("package.json"))
+    raw_descriptor = read("package.json")
+    require(manifest["package.json"] == DESCRIPTOR_SHA256, "Unexpected package descriptor SHA-256")
+    descriptor = json_bytes(raw_descriptor)
     require(descriptor["schema_version"] == 1 and descriptor["dataset_id"] == DATASET_ID
             and descriptor["dataset_version"] == VERSION and descriptor["profile"] == "reports-only"
             and descriptor["platform"] == PLATFORM and descriptor["canonical_catalog_sha256"] == CATALOG_SHA256
-            and descriptor["recorded_git_head"] == RECORDED_HEAD
-            and descriptor["collector_source_groups"] == SOURCE_GROUPS
             and descriptor["authoritative_configurations"] == 36
             and descriptor["native_reports"] == dict.fromkeys(TOOLS, 36)
             and re.fullmatch(r"[0-9a-f]{40}", descriptor["handoff_code_commit"]),

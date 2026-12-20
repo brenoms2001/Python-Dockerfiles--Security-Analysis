@@ -1,23 +1,32 @@
-# Data and scripts for the ICFEC 2027 paper
+# Paper analysis and reproduction
 
-*What Does the Base Image Bring to the Edge? A Measurement Study of Inherited Vulnerabilities in Official Python Container Images*
-
-This folder holds everything needed to reproduce the numbers, tables and figures of the paper from the
-scan results already in this repository (`aggregated_summary/environmental_cve_profiles.json`,
-`matrices.json`, `downloaded/`).
+This folder reproduces the paper's numbers, tables, and figures from frozen inputs:
+`aggregated_summary/environmental_cve_profiles.json`, `matrices.json`, and the four
+snapshots in `icfec2027/data/`. The July 2025 Trivy reports and Dockerfiles document
+the collection but are not read by the analysis scripts.
 
 ## Quick start
 
 ```sh
-pip install -r icfec2027/requirements.txt
-sh icfec2027/run_all.sh          # from the repository root; uses only the snapshots in icfec2027/data/
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r icfec2027/requirements.txt
+PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg sh icfec2027/run_all.sh
 ```
+
+Run from the artifact root. Dependency installation can use an offline wheel cache;
+the analysis itself runs offline and regenerates outputs in this directory. Compare
+the results JSON and figure CSVs with the supplied copies. In `tracker_results.json`,
+equally frequent source packages can appear in a different order or trade places at
+the top-15 cutoff because the ranking has no secondary sort key. Counts are unaffected;
+the supplied JSON records the original ordering. PDF bytes can vary by environment;
+compare the plotted values in `figures/data/`.
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `data/epss_timeseries.json` | EPSS score of every CVE in the dataset at 22 weekly snapshots, 23 Jul to 13 Dec 2026 (FIRST EPSS API). The 23 Jul 2026 snapshot ($t_0$) is the one stored in the scan results. |
+| `data/epss_timeseries.json` | EPSS score of every CVE in the dataset at 22 weekly snapshots, 23 Jul to 13 Dec 2026 (FIRST EPSS API). The analysis uses 23 Jul 2026 as $t_0$. |
 | `data/kev.json` | CISA Known Exploited Vulnerabilities catalog, version 2026.12.11. |
 | `data/hub_sizes.json` | Compressed size per architecture (amd64, arm64, armv7) and last-update date of each `python` tag on Docker Hub, queried 14 Dec 2026. |
 | `data/debian_tracker_subset.json` | Debian security tracker export of 14 Dec 2026, restricted to the CVEs in the dataset (the full export is about 100 MB). |

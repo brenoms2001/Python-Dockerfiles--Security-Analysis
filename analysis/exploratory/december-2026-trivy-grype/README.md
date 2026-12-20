@@ -9,15 +9,17 @@ exploratory and do not establish either scanner as ground truth.
 
 ## Inputs and reproduction
 
-Use the verified collection's original `collection-catalog.json` (SHA-256
+Full replay requires the December collection's `collection-catalog.json` (SHA-256
 `fe5838e3f193b531066143c14b9c5b97db8017fb2cf174a04865b0b4315656cf`).
 The script resolves the catalog's relative paths against the catalog directory
 and reads only the authoritative entries and their recorded evidence. It needs
 the audit, Trivy and Grype JSON reports, command journals, validation and stage
-records, and run-level database identity and source-status metadata. The
-reports-only handoff can omit some of this evidence; use the verified full
-collection or a relocated copy of the required files. See the
-[data access guide](../../../docs/december-2026-data-access.md).
+records, and run-level database identity and source-status metadata. These
+inputs are not included in the review mirror, and the separate reports-only
+handoff lacks some of the required evidence. The [dataset note](../../../docs/december-2026-data-access.md)
+explains what is available. The instructions below document replay for readers
+with the full collection and a Git checkout. Reviewers can inspect the included
+report, summary CSVs, and charts without replaying the comparison.
 
 With Python 3.11+ and Git, set the local paths below. The working directory can
 be anywhere. The script works offline and invokes no scanners or Docker. It
@@ -72,8 +74,12 @@ done
 | [`validation.json`](validation.json) | Original run validation, catalog and report provenance, and publication replay checks |
 | [`SHA256SUMS`](SHA256SUMS) | SHA-256 manifest for the published files |
 
-The published validation record preserves catalog-relative provenance,
-checksums, timestamps, scanner options and validation outcomes. It omits local
-absolute paths, runtime environment values, and unrelated configuration. A
-local replay retains fuller provenance in its own `validation.json`; review
-it before redistribution.
+The review validation record preserves catalog-relative provenance, checksums,
+timestamps, scanner options, and validation outcomes. It omits host paths and
+source repository revisions. A local replay records fuller provenance and is
+not part of the review artifact.
+
+The review mirror may omit the 10,461,972-byte `cve_details.csv`. The manifest
+covers the complete set, so strict verification requires this file. To check
+only files present in the mirror download, use GNU
+`sha256sum --check --strict --ignore-missing SHA256SUMS` from this directory.
