@@ -1,3 +1,15 @@
+# Python container research repository
+
+Start with the workflow that matches the dataset you need.
+
+| Workflow | Entry point |
+|---|---|
+| Original July 2025 Trivy dataset and historical analysis | The original reports are in `analyzed/`, with matching `downloaded/` and `aggregated_summary/` records. See [the ICFEC 2027 reproduction guide](icfec2027/README.md) for the existing paper workflow and its inputs. |
+| December 2026 reconstruction | See [December 2026 data access](docs/december-2026-data-access.md) for the reports-only package, offline verification, and report-loading example. It contains the 36 reconstructed configurations and their 108 native Trivy, Grype, and Syft reports. |
+| Experimental collector | See [the collector guide](collection/README.md) for source, configuration, provenance, and safeguards. Collection commands are not needed to access or verify the reports-only package. |
+
+The December reconstruction is a separate dataset. It does not replace the July 2025 reports or feed the existing paper scripts. The historical overview below describes the earlier workflow; `play.sh`, fetch scripts, and regeneration commands are not the December dataset onboarding path.
+
 ---
 
 ```markdown
