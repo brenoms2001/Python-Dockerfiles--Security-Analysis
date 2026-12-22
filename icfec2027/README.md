@@ -2,9 +2,9 @@
 
 *What Does the Base Image Bring to the Edge? A Measurement Study of Inherited Vulnerabilities in Official Python Container Images*
 
-This folder holds everything needed to reproduce the numbers, tables and figures of the paper from the
-scan results already in this repository (`aggregated_summary/environmental_cve_profiles.json`,
-`matrices.json`, `downloaded/`).
+This folder reproduces the tracked ICFEC analysis outputs from the scan results and related
+inputs in this repository (`aggregated_summary/environmental_cve_profiles.json`,
+`matrices.json`, `analyzed/`).
 
 ## Quick start
 
@@ -12,6 +12,10 @@ scan results already in this repository (`aggregated_summary/environmental_cve_p
 pip install -r icfec2027/requirements.txt
 sh icfec2027/run_all.sh          # from the repository root; uses only the snapshots in icfec2027/data/
 ```
+
+For the standalone July Trivy evidence inventory, frozen enrichment, and partial
+evidence tables, see [Offline evidence analysis](analysis/evidence_analysis.md)
+and its [verified regression summary](analysis/evidence_regression.json).
 
 ## Layout
 
@@ -37,7 +41,7 @@ sh icfec2027/run_all.sh          # from the repository root; uses only the snaps
 | Jaccard values, slim ⊂ full, Python-release differences | `results.json` → `jaccard_within_variant_min`, `slim_in_full`, `bookworm_bullseye_jaccard`, `py_delta` |
 | Fig. kernel, Table source packages | `tracker_results.json` → `kernel_split`, `source_packages_312` |
 | Fig. CVE age | `tracker_results.json` → `age_share_312` |
-| Fig. bookworm status, "what a rebuild fixes" | `tracker_results.json` → `status_312`, `fixed_share_bookworm` |
+| Fig. bookworm release status | `tracker_results.json` → `status_312`, `fixed_share_bookworm` |
 | Kernel CVEs vs. CVSS and EPSS | `tracker_results.json` → `kernel_signals_312` |
 | Table top EPSS, Fig. EPSS over time | `data/epss_timeseries.json`, `results.json` → `epss_global`, `top_epss_t1`, `series_ge01` |
 | KEV case study (CVE-2025-48384) | `results.json` → `kev_cases` |
@@ -51,8 +55,9 @@ sh icfec2027/run_all.sh          # from the repository root; uses only the snaps
 * **Kernel CVE**: every Debian source package listed for the CVE in the tracker starts with `linux`.
   In these images the only binary from the kernel source is `linux-libc-dev` (kernel headers).
 * **Status in bookworm**: a CVE is *fixed* when all bookworm entries of all its source packages are
-  resolved (a rebuild removes it); otherwise it is classified by its open entries. TEMP identifiers are
-  not looked up in the tracker (`INCLUDE_TEMP` in `tracker_analysis.py`).
+  resolved; otherwise it is classified by its non-resolved entries. This is a tracker snapshot
+  classification. TEMP identifiers are not looked up in the legacy tracker analysis
+  (`INCLUDE_TEMP` in `tracker_analysis.py`).
 
 ## Dates
 

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "study": "july-2025-trivy",
+  "baseline_revision": "a813a577390e39e4ec456b1d208626e21f5185e4",
+  "mode": "partial",
+  "required_evidence": "incomplete",
+  "publication_validation": "not_requested",
+  "input_hash_index": {
+    "path": "icfec2027/analysis/evidence_inputs.json",
+    "sha256": "04c877f2642bbe88cff1d2f33d7f15d913bc943548f12519ca0620d59f12f6fe",
+    "input_key_format": "repository-relative",
+    "input_count": 40
+  },
+  "reviewed_bundle_manifest_sha256": "1952a8c5a0aec643a14c86601a6da8fdd38916463f49fb9d94bfc2d93a4d8ecd",
+  "methodology": {
+    "finding": "One vulnerability row in one Trivy report section",
+    "identifier": "One exact VulnerabilityID per image and once in the study union; aliases do not add membership",
+    "scan_local_date": "2025-07-12",
+    "trivy_documented_version": "0.64.1",
+    "image_config_platform": "linux/amd64",
+    "trivy_database_identity": null,
+    "upstream_registry_manifest_identity": null,
+    "epss_schedule": "Weekly from 2026-07-23 through 2026-12-10 plus 2026-12-13; no imputation",
+    "kev_catalog": "2026.12.11",
+    "kev_catalog_released": "2026-12-11T20:18:40.5654Z",
+    "kev_dates": "Inclusive dateAdded cutoffs within the same frozen catalog",
+    "tracker_documented_date": "2026-12-14",
+    "tracker_kernel_only": "At least one mapped source; every source name starts with linux",
+    "image_kernel_only": "All findings in the image are from the Debian linux-libc-dev binary",
+    "release_status": "Observed in the image release over available sources; shortlist filters require complete coverage"
+  },
+  "results": {
+    "image_count": 36,
+    "finding_rows": 24682,
+    "distinct_identifiers": 1802,
+    "identifier_types": {"cve": 1796, "debian_temp": 6, "unexpected": 0},
+    "epss_coverage": {
+      "2026-07-23": {"scored": 1784, "missing": 18},
+      "2026-12-13": {"scored": 1782, "missing": 20}
+    },
+    "kev_catalog_members": {"CVE-2025-48384": "2025-08-25"},
+    "kev_date_qualified_counts": {"2025-07-12": 0, "2026-07-23": 1, "2026-12-13": 1},
+    "kernel_comparisons": {"disagreement": 96, "not_comparable": 168},
+    "python_3_12_images": {
+      "3.12-alpine3.21": {"finding_rows": 0, "identifiers": 0, "cves": 0, "kev_count": 0},
+      "3.12-alpine3.22": {"finding_rows": 0, "identifiers": 0, "cves": 0, "kev_count": 0},
+      "3.12-bookworm": {
+        "finding_rows": 1538, "identifiers": 973, "cves": 967, "kev_count": 1,
+        "kernel_comparisons": {"disagreement": 5, "not_comparable": 10},
+        "release_coverage": {"complete": 960, "partial": 3, "missing": 10},
+        "release_status_all": {"fixed": 583, "unimportant": 201, "no_dsa": 53, "other": 126, "missing_release": 10},
+        "release_status_strict_cves": {"fixed": 583, "unimportant": 195, "no_dsa": 53, "other": 126, "missing_release": 10},
+        "shortlist_counts": [973, null, null, null, null]
+      },
+      "3.12-bullseye": {
+        "finding_rows": 2346, "identifiers": 1598, "cves": 1592, "kev_count": 1,
+        "kernel_comparisons": {"disagreement": 11, "not_comparable": 16},
+        "release_coverage": {"missing": 1598},
+        "release_status_all": {"missing_release": 1598},
+        "release_status_strict_cves": {"missing_release": 1592}
+      },
+      "3.12-slim-bookworm": {
+        "finding_rows": 106, "identifiers": 53, "cves": 49, "kev_count": 0,
+        "kernel_comparisons": {"not_comparable": 1},
+        "release_coverage": {"complete": 51, "partial": 1, "missing": 1},
+        "release_status_all": {"fixed": 11, "unimportant": 34, "no_dsa": 7, "missing_release": 1},
+        "release_status_strict_cves": {"fixed": 11, "unimportant": 30, "no_dsa": 7, "missing_release": 1},
+        "shortlist_counts": [53, null, null, null, null]
+      },
+      "3.12-slim-bullseye": {
+        "finding_rows": 120, "identifiers": 66, "cves": 62, "kev_count": 0,
+        "kernel_comparisons": {"not_comparable": 1},
+        "release_coverage": {"missing": 66},
+        "release_status_all": {"missing_release": 66},
+        "release_status_strict_cves": {"missing_release": 62}
+      }
+    },
+    "unavailable_predicates_for_nonempty_populations": ["l2", "l3", "ssvc_automatable"]
+  }
+}
